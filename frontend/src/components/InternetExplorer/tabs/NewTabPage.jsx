@@ -3,8 +3,8 @@ import { useState } from 'react';
 const LOGO_COLORS = ['#0000a8', '#a80000', '#a8a800', '#00a800'];
 
 const SHORTCUTS = [
-  { label: 'News', mark: 'N', type: 'news', className: 'is-news' },
-  { label: 'Home', mark: 'H', type: 'home', className: 'is-home' },
+  { label: 'KakuMart', mark: 'K', type: 'news', className: 'is-news' },
+  { label: 'Snake', mark: 'S', type: 'home', className: 'is-home' },
   { label: 'Free Prize', mark: '!', type: 'malicious', className: 'is-prize' },
 ];
 

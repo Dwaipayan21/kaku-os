@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { HomeTab } from './tabs/HomeTab';
 import { MaliciousTab } from './tabs/MaliciousTab';
 import { NewsTab } from './tabs/NewsTab';
@@ -12,13 +12,13 @@ const TAB_TYPES = {
     Component: NewTabPage,
   },
   news: {
-    title: 'News',
-    url: 'http://retroos.local/news',
+    title: 'KakuMart',
+    url: 'http://www.kakumart.com/',
     Component: NewsTab,
   },
   home: {
-    title: 'Home',
-    url: 'http://retroos.local/home',
+    title: 'Snake',
+    url: 'http://home.kaku/snake',
     Component: HomeTab,
   },
   malicious: {
@@ -30,11 +30,11 @@ const TAB_TYPES = {
 };
 
 const BOOKMARKS = [
-  { label: 'News', type: 'news' },
-  { label: 'Home', type: 'home' },
+  { label: 'KakuMart', type: 'news' },
+  { label: 'Snake', type: 'home' },
 ];
 
-export function InternetExplorer() {
+export function InternetExplorer({ isActive = true }) {
   const [tabs, setTabs] = useState(() => [
     {
       id: 'tab-1',
@@ -98,6 +98,14 @@ export function InternetExplorer() {
       )
     );
   };
+
+  const updateTabUrl = useCallback((id, nextUrl) => {
+    setTabs((current) => {
+      const target = current.find((t) => t.id === id);
+      if (!target || target.url === nextUrl) return current;
+      return current.map((tab) => (tab.id === id ? { ...tab, url: nextUrl } : tab));
+    });
+  }, []);
 
   return (
     <div className="ie">
@@ -187,6 +195,10 @@ export function InternetExplorer() {
               <Page
                 key={`${tab.id}-${tab.reloadKey}`}
                 onOpen={addTab}
+                tabId={tab.id}
+                isVisible={tab.id === activeId}
+                isWindowActive={Boolean(isActive)}
+                onUrlChange={updateTabUrl}
               />
             </div>
           );

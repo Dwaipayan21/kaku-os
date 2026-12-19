@@ -1,0 +1,52 @@
+.notepad-editor-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.notepad-roast-layer {
+  position: absolute;
+  top: 2px;
+  right: 18px;
+  bottom: 2px;
+  left: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.notepad-roast-note {
+  position: absolute;
+  right: 8px;
+  max-width: 58%;
+  font-family: var(--font-content);
+  font-size: 13px;
+  line-height: 1.15;
+  color: var(--selection-blue);
+  text-align: right;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.notepad-roast-note--in {
+  opacity: 0.85;
+  transition: opacity 350ms steps(4, end);
+}
+
+.notepad-roast-note--hold {
+  opacity: 0.85;
+}
+
+.notepad-roast-note--out {
+  opacity: 0;
+  transition: opacity 600ms steps(4, end);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notepad-roast-note--in,
+  .notepad-roast-note--out {
+    transition: none;
+  }
+}
