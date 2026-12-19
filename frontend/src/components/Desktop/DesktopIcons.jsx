@@ -7,7 +7,6 @@ const LEFT_ICONS = [
   { id: 'disk-a', label: 'Disk A', icon: 'disk' },
   { id: 'docs', label: 'Docs', icon: 'docs' },
   { id: 'calculator', label: 'Calculator', icon: 'calculator', appId: 'sad-calculator' },
-  { id: 'bin-legacy', label: 'Bin', icon: 'bin' },
   {
     id: 'internet-explorer',
     appId: 'internet-explorer',
