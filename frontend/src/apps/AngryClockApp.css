@@ -1,0 +1,437 @@
+.angry-clock {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background-color: #a84932;
+  border-top: 2px solid #d97e5b;
+  border-left: 2px solid #d97e5b;
+  border-right: 2px solid #592014;
+  border-bottom: 2px solid #592014;
+  color: var(--text-primary);
+}
+
+.angry-clock-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.angry-clock-badge {
+  flex-shrink: 0;
+  min-width: 44px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #4f1a12;
+  border-top: 2px solid #2b0d09;
+  border-left: 2px solid #2b0d09;
+  border-right: 2px solid #cc6e4e;
+  border-bottom: 2px solid #cc6e4e;
+}
+
+.angry-clock-logo {
+  width: 30px;
+  height: 30px;
+  display: block;
+  image-rendering: pixelated;
+  object-fit: contain;
+  user-select: none;
+}
+
+.angry-face {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd6a5;
+  display: inline-block;
+}
+
+.angry-clock-mood {
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  background-color: #6e271b;
+  border-top: 2px solid #3d140e;
+  border-left: 2px solid #3d140e;
+  border-right: 2px solid #d47b59;
+  border-bottom: 2px solid #d47b59;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff0df;
+}
+
+.angry-alert {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  background-color: #ffcf56;
+  color: #2d0f0b;
+  border: 2px solid #3d1510;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.angry-alert-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.angry-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.angry-tab {
+  position: relative;
+  height: 28px;
+  padding: 0 4px;
+  background-color: #c96a47;
+  color: #2b0d09;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  border-top: 2px solid #ebb092;
+  border-left: 2px solid #ebb092;
+  border-right: 2px solid #5c2216;
+  border-bottom: 2px solid #5c2216;
+  outline: 1px solid #2b0d09;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: var(--cursor-pointer);
+}
+
+.angry-tab:hover {
+  background-color: #d97a55;
+}
+
+.angry-tab.is-active {
+  background-color: #fbe8d3;
+  border-top-color: #5c2216;
+  border-left-color: #5c2216;
+  border-right-color: #fff8f0;
+  border-bottom-color: #fff8f0;
+}
+
+.angry-tab-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #c92a2a;
+  display: inline-block;
+}
+
+.angry-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px;
+  background-color: #fbe8d3;
+  border-top: 2px solid #4d1b14;
+  border-left: 2px solid #4d1b14;
+  border-right: 2px solid #f0b99e;
+  border-bottom: 2px solid #f0b99e;
+  outline: 1px solid #2b0d09;
+}
+
+.angry-clock-view,
+.angry-timer-view,
+.angry-stopwatch-view {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.angry-analog-wrap {
+  width: 146px;
+  height: 146px;
+  flex-shrink: 0;
+}
+
+.angry-analog-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.angry-digital-box {
+  width: 100%;
+  padding: 8px 10px;
+  background-color: #3d1510;
+  border-top: 2px solid #210a07;
+  border-left: 2px solid #210a07;
+  border-right: 2px solid #c96a47;
+  border-bottom: 2px solid #c96a47;
+  text-align: center;
+}
+
+.angry-digital-time {
+  font-family: var(--font-content);
+  font-size: 40px;
+  line-height: 1;
+  color: #ffb74d;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.angry-digital-period {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ff8a65;
+}
+
+.angry-digital-date {
+  margin-top: 3px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: #e8c7b0;
+  text-align: center;
+}
+
+.angry-clock-view > .angry-digital-date {
+  color: #5c2216;
+}
+
+.angry-settings {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.angry-seg-group,
+.angry-toggle-row,
+.angry-preset-row,
+.angry-control-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.angry-btn {
+  padding: 5px 10px;
+  background-color: #e5bfa3;
+  color: #2b0d09;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  border-top: 2px solid #fff3e8;
+  border-left: 2px solid #fff3e8;
+  border-right: 2px solid #7a3c29;
+  border-bottom: 2px solid #7a3c29;
+  outline: 1px solid #2b0d09;
+  cursor: var(--cursor-pointer);
+  user-select: none;
+}
+
+.angry-btn:hover {
+  background-color: #efd0b9;
+}
+
+.angry-btn:active,
+.angry-btn.is-active {
+  background-color: #cf8a69;
+  border-top-color: #7a3c29;
+  border-left-color: #7a3c29;
+  border-right-color: #fff3e8;
+  border-bottom-color: #fff3e8;
+}
+
+.angry-btn--primary {
+  background-color: #cf5632;
+  color: #ffffff;
+  border-top-color: #f09575;
+  border-left-color: #f09575;
+  border-right-color: #6b2412;
+  border-bottom-color: #6b2412;
+}
+
+.angry-btn--primary:hover {
+  background-color: #dc613c;
+}
+
+.angry-btn--danger {
+  background-color: #9e2a2b;
+  color: #ffffff;
+  border-top-color: #d67677;
+  border-left-color: #d67677;
+  border-right-color: #541415;
+  border-bottom-color: #541415;
+}
+
+.angry-btn--danger:hover {
+  background-color: #b03234;
+}
+
+/* Alarms */
+.angry-alarms-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.angry-alarm-form {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.angry-input {
+  padding: 4px 6px;
+  background-color: #ffffff;
+  color: #2b0d09;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  border-top: 2px solid #7a3c29;
+  border-left: 2px solid #7a3c29;
+  border-right: 2px solid #fff3e8;
+  border-bottom: 2px solid #fff3e8;
+  outline: 1px solid #2b0d09;
+}
+
+.angry-input--grow {
+  flex: 1;
+  min-width: 90px;
+}
+
+.angry-input--num {
+  width: 64px;
+  text-align: center;
+}
+
+.angry-alarm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.angry-alarm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  background-color: #f3d2b6;
+  border: 2px solid #7a3c29;
+}
+
+.angry-alarm-item.is-disabled {
+  opacity: 0.6;
+}
+
+.angry-alarm-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.angry-alarm-time {
+  font-family: var(--font-content);
+  font-size: 26px;
+  line-height: 1;
+  color: #3d1510;
+}
+
+.angry-alarm-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: #6b2412;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.angry-alarm-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.angry-empty {
+  padding: 18px 8px;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: #7a3c29;
+}
+
+/* Timer & Stopwatch */
+.angry-readout {
+  width: 100%;
+  padding: 14px 10px;
+  background-color: #3d1510;
+  color: #ffb74d;
+  border-top: 2px solid #210a07;
+  border-left: 2px solid #210a07;
+  border-right: 2px solid #c96a47;
+  border-bottom: 2px solid #c96a47;
+  font-family: var(--font-content);
+  font-size: 48px;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.angry-readout.is-alert {
+  background-color: #9e2a2b;
+  color: #ffea9c;
+}
+
+.angry-timer-inputs {
+  display: flex;
+  gap: 12px;
+}
+
+.angry-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: #5c2216;
+}
+
+/* Subtle shake on alert */
+@keyframes angry-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px) rotate(-1deg); }
+  75% { transform: translateX(2px) rotate(1deg); }
+}
+
+.is-shaking {
+  animation: angry-shake 0.18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-shaking {
+    animation: none;
+  }
+}

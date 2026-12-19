@@ -10,6 +10,11 @@ export function Desktop({ isBusy }) {
 
   const handleOpenIcon = useCallback(
     (item) => {
+      if (item.appId) {
+        openApp(item.appId);
+        return;
+      }
+
       openApp('placeholder', {
         title: item.label,
         icon: item.icon,

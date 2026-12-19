@@ -67,28 +67,21 @@ export function PixelIcon({ name = 'placeholder', size = 44 }) {
         </SvgIcon>
       );
 
-    case 'calculator':
+    case 'calculator': {
+      const base = import.meta.env.BASE_URL || '/';
+      const normalizedBase = base.endsWith('/') ? base : `${base}/`;
       return (
-        <SvgIcon size={size}>
-          {/* Calculator body */}
-          <rect x="3" y="1" width="10" height="14" fill={PALETTE.grey} />
-          <rect x="3" y="1" width="10" height="1" fill={PALETTE.black} />
-          <rect x="3" y="14" width="10" height="1" fill={PALETTE.black} />
-          <rect x="2" y="2" width="1" height="12" fill={PALETTE.black} />
-          <rect x="13" y="2" width="1" height="12" fill={PALETTE.black} />
-          {/* LCD screen */}
-          <rect x="4" y="3" width="8" height="3" fill={PALETTE.teal} />
-          <rect x="4" y="3" width="8" height="1" fill={PALETTE.black} />
-          <rect x="9" y="4" width="2" height="1" fill={PALETTE.cream} />
-          {/* Keypad */}
-          <rect x="4" y="7" width="2" height="2" fill={PALETTE.cream} />
-          <rect x="7" y="7" width="2" height="2" fill={PALETTE.cream} />
-          <rect x="10" y="7" width="2" height="2" fill={PALETTE.blue} />
-          <rect x="4" y="10" width="2" height="2" fill={PALETTE.cream} />
-          <rect x="7" y="10" width="2" height="2" fill={PALETTE.cream} />
-          <rect x="10" y="10" width="2" height="3" fill={PALETTE.yellow} />
-        </SvgIcon>
+        <img
+          src={`${normalizedBase}icons/sad-calculator.png`}
+          width={size}
+          height={size}
+          alt=""
+          draggable="false"
+          style={{ display: 'block', imageRendering: 'pixelated', objectFit: 'contain' }}
+          aria-hidden="true"
+        />
       );
+    }
 
     case 'bin':
       return (
@@ -132,26 +125,21 @@ export function PixelIcon({ name = 'placeholder', size = 44 }) {
         </SvgIcon>
       );
 
-    case 'clock':
+    case 'clock': {
+      const base = import.meta.env.BASE_URL || '/';
+      const normalizedBase = base.endsWith('/') ? base : `${base}/`;
       return (
-        <SvgIcon size={size}>
-          {/* Square retro clock */}
-          <rect x="2" y="2" width="12" height="12" fill={PALETTE.grey} />
-          <rect x="2" y="1" width="12" height="1" fill={PALETTE.black} />
-          <rect x="2" y="14" width="12" height="1" fill={PALETTE.black} />
-          <rect x="1" y="2" width="1" height="12" fill={PALETTE.black} />
-          <rect x="14" y="2" width="1" height="12" fill={PALETTE.black} />
-          {/* Clock face */}
-          <rect x="3" y="3" width="10" height="10" fill={PALETTE.cream} />
-          <rect x="7" y="4" width="2" height="1" fill={PALETTE.darkGrey} />
-          <rect x="7" y="11" width="2" height="1" fill={PALETTE.darkGrey} />
-          <rect x="4" y="7" width="1" height="2" fill={PALETTE.darkGrey} />
-          <rect x="11" y="7" width="1" height="2" fill={PALETTE.darkGrey} />
-          {/* Hands */}
-          <rect x="7" y="5" width="1" height="4" fill={PALETTE.black} />
-          <rect x="7" y="8" width="4" height="1" fill={PALETTE.blue} />
-        </SvgIcon>
+        <img
+          src={`${normalizedBase}icons/angry-clock.png`}
+          width={size}
+          height={size}
+          alt=""
+          draggable="false"
+          style={{ display: 'block', imageRendering: 'pixelated', objectFit: 'contain' }}
+          aria-hidden="true"
+        />
       );
+    }
 
     case 'colors':
       return (

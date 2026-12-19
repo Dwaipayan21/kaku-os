@@ -1,6 +1,8 @@
 import { withWindow } from '../components/Window/withWindow';
 import { PlaceholderApp } from './PlaceholderApp';
 import { AboutApp } from './AboutApp';
+import { SadCalculatorApp } from './SadCalculatorApp';
+import { AngryClockApp } from './AngryClockApp';
 
 const PlaceholderWindow = withWindow(PlaceholderApp, {
   resizable: true,
@@ -9,6 +11,16 @@ const PlaceholderWindow = withWindow(PlaceholderApp, {
 
 const AboutWindow = withWindow(AboutApp, {
   resizable: false,
+});
+
+const SadCalculatorWindow = withWindow(SadCalculatorApp, {
+  resizable: true,
+  statusBar: 'Emotionally exhausted',
+});
+
+const AngryClockWindow = withWindow(AngryClockApp, {
+  resizable: true,
+  statusBar: 'Time waits for nobody',
 });
 
 /**
@@ -31,5 +43,21 @@ export const appRegistry = {
     allowMultiple: false,
     defaultSize: { width: 380, height: 265 },
     minSize: { width: 300, height: 220 },
+  },
+  'sad-calculator': {
+    component: SadCalculatorWindow,
+    title: 'Sad Calculator',
+    icon: 'calculator',
+    allowMultiple: false,
+    defaultSize: { width: 330, height: 460 },
+    minSize: { width: 260, height: 370 },
+  },
+  'angry-clock': {
+    component: AngryClockWindow,
+    title: 'Angry Clock',
+    icon: 'clock',
+    allowMultiple: false,
+    defaultSize: { width: 370, height: 500 },
+    minSize: { width: 300, height: 400 },
   },
 };
