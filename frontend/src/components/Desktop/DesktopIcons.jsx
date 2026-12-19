@@ -4,7 +4,7 @@ import './Desktop.css';
 const LEFT_ICONS = [
   { id: 'disk-a', label: 'Disk A', icon: 'disk' },
   { id: 'docs', label: 'Docs', icon: 'docs' },
-  { id: 'calculator', label: 'Calculator', icon: 'calculator' },
+  { id: 'calculator', label: 'Calculator', icon: 'calculator', appId: 'sad-calculator' },
   { id: 'bin', label: 'Bin', icon: 'bin' },
   {
     id: 'internet-explorer',
@@ -16,7 +16,8 @@ const LEFT_ICONS = [
 
 const RIGHT_ICONS = [
   { id: 'printer', label: 'Printer', icon: 'printer' },
-  { id: 'clock', label: 'Clock', icon: 'clock' },
+  { id: 'clock', label: 'Clock', icon: 'clock', appId: 'angry-clock' },
+  { id: 'notepad', label: 'Notepad', icon: 'notepad', appId: 'notepad' },
   { id: 'colors', label: 'Colors', icon: 'colors' },
 ];
 

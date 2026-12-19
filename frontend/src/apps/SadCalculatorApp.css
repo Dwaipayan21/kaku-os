@@ -1,0 +1,216 @@
+.sad-calc {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background-color: #6b8194;
+  border-top: 2px solid #9db2c4;
+  border-left: 2px solid #9db2c4;
+  border-right: 2px solid #3f5262;
+  border-bottom: 2px solid #3f5262;
+  color: var(--text-primary);
+}
+
+.sad-calc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sad-calc-badge {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+.sad-calc-mood-box {
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #516678;
+  border-top: 2px solid #32424f;
+  border-left: 2px solid #32424f;
+  border-right: 2px solid #8ea3b5;
+  border-bottom: 2px solid #8ea3b5;
+}
+
+.sad-calc-face {
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  color: #dce9df;
+  background-color: #2f404c;
+  padding: 2px 5px;
+  border: 1px solid #1d2830;
+}
+
+.sad-calc-face--crying {
+  color: #ffd1d1;
+  background-color: #5c3338;
+}
+
+.sad-calc-msg {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.25;
+  color: #eef3f7;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.sad-calc-display {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 10px;
+  background-color: #c7d5c3;
+  border-top: 2px solid #334350;
+  border-left: 2px solid #334350;
+  border-right: 2px solid #a8bac7;
+  border-bottom: 2px solid #a8bac7;
+  outline: 1px solid var(--border-black);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sad-calc-display.is-error {
+  background-color: #d6c1c1;
+}
+
+.sad-calc-expression {
+  min-height: 16px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: #465748;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sad-calc-value {
+  font-family: var(--font-content);
+  font-size: 38px;
+  line-height: 1;
+  color: #1c2920;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sad-calc-display.is-error .sad-calc-value {
+  color: var(--danger-red);
+}
+
+.sad-calc-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.sad-calc-btn {
+  width: 100%;
+  height: 100%;
+  min-height: 36px;
+  padding: 4px;
+  background-color: #d5dfe6;
+  color: #1f2b36;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  border-top: 2px solid #f2f7fa;
+  border-left: 2px solid #f2f7fa;
+  border-right: 2px solid #596c7c;
+  border-bottom: 2px solid #596c7c;
+  outline: 1px solid #26333e;
+  cursor: var(--cursor-pointer);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sad-calc-btn:hover {
+  background-color: #e3ebf0;
+}
+
+.sad-calc-btn:active {
+  border-top: 2px solid #596c7c;
+  border-left: 2px solid #596c7c;
+  border-right: 2px solid #f2f7fa;
+  border-bottom: 2px solid #f2f7fa;
+  padding-top: 6px;
+  padding-left: 6px;
+}
+
+.sad-calc-btn:focus-visible {
+  outline: 1px dotted #1f2b36;
+  outline-offset: -4px;
+}
+
+.sad-calc-btn--func {
+  background-color: #9bb0bf;
+  border-top-color: #c7d6e0;
+  border-left-color: #c7d6e0;
+  border-right-color: #4b5e6e;
+  border-bottom-color: #4b5e6e;
+}
+
+.sad-calc-btn--func:hover {
+  background-color: #adbfcc;
+}
+
+.sad-calc-btn--danger {
+  background-color: #b56c69;
+  color: #ffffff;
+  border-top-color: #d69896;
+  border-left-color: #d69896;
+  border-right-color: #6b3836;
+  border-bottom-color: #6b3836;
+}
+
+.sad-calc-btn--danger:hover {
+  background-color: #c27875;
+}
+
+.sad-calc-btn--op {
+  background-color: #5b89a6;
+  color: #f4f8fb;
+  border-top-color: #8cb4cc;
+  border-left-color: #8cb4cc;
+  border-right-color: #345469;
+  border-bottom-color: #345469;
+}
+
+.sad-calc-btn--op:hover {
+  background-color: #6797b5;
+}
+
+.sad-calc-btn--equals {
+  background-color: #4a7c6f;
+  color: #f4f8f6;
+  border-top-color: #79ab9d;
+  border-left-color: #79ab9d;
+  border-right-color: #294a42;
+  border-bottom-color: #294a42;
+}
+
+.sad-calc-btn--equals:hover {
+  background-color: #558c7d;
+}

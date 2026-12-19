@@ -2,6 +2,9 @@ import { withWindow } from '../components/Window/withWindow';
 import { InternetExplorer } from '../components/InternetExplorer/InternetExplorer';
 import { PlaceholderApp } from './PlaceholderApp';
 import { AboutApp } from './AboutApp';
+import { SadCalculatorApp } from './SadCalculatorApp';
+import { AngryClockApp } from './AngryClockApp';
+import { NotepadApp } from './NotepadApp';
 
 const PlaceholderWindow = withWindow(PlaceholderApp, {
   resizable: true,
@@ -15,6 +18,20 @@ const InternetExplorerWindow = withWindow(InternetExplorer, {
 
 const AboutWindow = withWindow(AboutApp, {
   resizable: false,
+});
+
+const SadCalculatorWindow = withWindow(SadCalculatorApp, {
+  resizable: true,
+  statusBar: 'Emotionally exhausted',
+});
+
+const AngryClockWindow = withWindow(AngryClockApp, {
+  resizable: true,
+  statusBar: 'Time waits for nobody',
+});
+
+const NotepadWindow = withWindow(NotepadApp, {
+  resizable: true,
 });
 
 /**
@@ -45,5 +62,29 @@ export const appRegistry = {
     allowMultiple: false,
     defaultSize: { width: 380, height: 265 },
     minSize: { width: 300, height: 220 },
+  },
+  'sad-calculator': {
+    component: SadCalculatorWindow,
+    title: 'Sad Calculator',
+    icon: 'calculator',
+    allowMultiple: false,
+    defaultSize: { width: 330, height: 460 },
+    minSize: { width: 260, height: 370 },
+  },
+  'angry-clock': {
+    component: AngryClockWindow,
+    title: 'Angry Clock',
+    icon: 'clock',
+    allowMultiple: false,
+    defaultSize: { width: 370, height: 500 },
+    minSize: { width: 300, height: 400 },
+  },
+  notepad: {
+    component: NotepadWindow,
+    title: 'untitled.txt - Notepad',
+    icon: 'notepad',
+    allowMultiple: false,
+    defaultSize: { width: 460, height: 380 },
+    minSize: { width: 300, height: 240 },
   },
 };
