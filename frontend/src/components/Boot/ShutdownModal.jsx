@@ -1,48 +1,42 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import './Shutdown.css';
 
-export function ShutdownDialog({ onConfirm, onCancel }) {
+const TOTAL_BLOCKS = 12;
+
+export function ShutdownLoading({ onComplete }) {
+  const [progress, setProgress] = useState(1);
+
   useEffect(() => {
-    const handleKey = (e) => {
-      if (e.key === 'Escape') {
-        onCancel();
-      }
+    const interval = setInterval(() => {
+      setProgress((prev) => (prev < TOTAL_BLOCKS ? prev + 1 : prev));
+    }, 130);
+
+    const timer = setTimeout(() => {
+      onComplete();
+    }, 1700);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timer);
     };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [onCancel]);
+  }, [onComplete]);
 
   return (
-    <div className="shutdown-backdrop" role="dialog" aria-modal="true" aria-labelledby="shutdown-title">
-      <div className="shutdown-dialog retro-window">
-        <div className="shutdown-titlebar">
-          <span id="shutdown-title">Shut Down RetroOS</span>
-        </div>
-        <div className="shutdown-body">
-          <div>Are you sure you want to shut down your computer?</div>
-          <div className="shutdown-actions">
-            <button type="button" className="retro-button" onClick={onCancel}>
-              Cancel
-            </button>
-            <button type="button" className="retro-button" onClick={onConfirm}>
-              Shut Down
-            </button>
-          </div>
-        </div>
+    <div className="shutdown-loading" role="status" aria-label="Shutting down KAKU OS">
+      <p className="shutdown-loading-text">SHUTTING DOWN KAKU OS...</p>
+      <div className="shutdown-progress-track" aria-hidden="true">
+        {Array.from({ length: TOTAL_BLOCKS }).map((_, idx) => (
+          <div
+            key={idx}
+            className="shutdown-progress-block"
+            style={{ visibility: idx < progress ? 'visible' : 'hidden' }}
+          />
+        ))}
       </div>
     </div>
   );
 }
 
-export function ShutdownScreen({ onRestart }) {
-  return (
-    <div className="shutdown-screen" role="status">
-      <p className="shutdown-screen-msg">
-        It is now safe to turn off your computer.
-      </p>
-      <button type="button" className="retro-button" onClick={onRestart}>
-        Restart
-      </button>
-    </div>
-  );
+export function ShutdownScreen() {
+  return <div className="shutdown-screen" aria-label="System powered off" />;
 }
