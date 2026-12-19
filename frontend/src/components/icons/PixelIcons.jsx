@@ -103,7 +103,6 @@ export function PixelIcon({ name = 'placeholder', size = 44 }) {
         </SvgIcon>
       );
 
-    case 'bin':
     case 'bin': {
       const base = import.meta.env.BASE_URL || '/';
       const normalizedBase = base.endsWith('/') ? base : `${base}/`;

@@ -1,3 +1,5 @@
-export function HomeTab() {
-  return <div>Home tab (team will build this)</div>;
+import { SnakeGame } from '../pages/SnakeGame/SnakeGame';
+
+export function HomeTab(props) {
+  return <SnakeGame {...props} />;
 }
