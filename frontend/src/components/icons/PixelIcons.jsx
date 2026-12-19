@@ -83,25 +83,21 @@ export function PixelIcon({ name = 'placeholder', size = 44 }) {
       );
     }
 
-    case 'bin':
+    case 'bin': {
+      const base = import.meta.env.BASE_URL || '/';
+      const normalizedBase = base.endsWith('/') ? base : `${base}/`;
       return (
-        <SvgIcon size={size}>
-          {/* Trash Bin */}
-          <rect x="6" y="1" width="4" height="1" fill={PALETTE.black} />
-          <rect x="3" y="2" width="10" height="2" fill={PALETTE.grey} />
-          <rect x="3" y="2" width="10" height="1" fill={PALETTE.black} />
-          <rect x="2" y="3" width="1" height="1" fill={PALETTE.black} />
-          <rect x="13" y="3" width="1" height="1" fill={PALETTE.black} />
-          <rect x="3" y="4" width="10" height="10" fill={PALETTE.cream} />
-          <rect x="3" y="4" width="1" height="10" fill={PALETTE.black} />
-          <rect x="12" y="4" width="1" height="10" fill={PALETTE.black} />
-          <rect x="3" y="14" width="10" height="1" fill={PALETTE.black} />
-          {/* Vertical ribs */}
-          <rect x="5" y="6" width="1" height="6" fill={PALETTE.darkGrey} />
-          <rect x="8" y="6" width="1" height="6" fill={PALETTE.darkGrey} />
-          <rect x="10" y="6" width="1" height="6" fill={PALETTE.darkGrey} />
-        </SvgIcon>
+        <img
+          src={`${normalizedBase}icons/sentient-recycle-bin.png`}
+          width={size}
+          height={size}
+          alt=""
+          draggable="false"
+          style={{ display: 'block', imageRendering: 'pixelated', objectFit: 'contain' }}
+          aria-hidden="true"
+        />
       );
+    }
 
     case 'printer':
       return (
@@ -307,6 +303,23 @@ export function PixelIcon({ name = 'placeholder', size = 44 }) {
         />
       );
     }
+
+    case 'wifi':
+      return (
+        <SvgIcon size={size}>
+          {/* Standard Windows/laptop pixel-art Wi-Fi signal icon */}
+          <rect x="2" y="3" width="12" height="1" fill={PALETTE.black} />
+          <rect x="1" y="4" width="1" height="1" fill={PALETTE.black} />
+          <rect x="14" y="4" width="1" height="1" fill={PALETTE.black} />
+          <rect x="4" y="6" width="8" height="1" fill={PALETTE.black} />
+          <rect x="3" y="7" width="1" height="1" fill={PALETTE.black} />
+          <rect x="12" y="7" width="1" height="1" fill={PALETTE.black} />
+          <rect x="6" y="9" width="4" height="1" fill={PALETTE.darkGrey} />
+          <rect x="5" y="10" width="1" height="1" fill={PALETTE.darkGrey} />
+          <rect x="10" y="10" width="1" height="1" fill={PALETTE.darkGrey} />
+          <rect x="7" y="12" width="2" height="2" fill={PALETTE.black} />
+        </SvgIcon>
+      );
 
     case 'placeholder':
     default:

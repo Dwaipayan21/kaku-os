@@ -1,0 +1,314 @@
+.wifi-tray-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: var(--cursor-pointer);
+  position: relative;
+}
+
+.wifi-tray-btn:hover {
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+}
+
+.wifi-tray-btn.is-open,
+.wifi-tray-btn:active {
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+  background-color: var(--window-cream);
+}
+
+.wifi-tray-btn.is-off {
+  opacity: 0.5;
+}
+
+.wifi-tray-btn:focus-visible {
+  outline: 1px dotted var(--border-black);
+}
+
+/* Floating popup anchored above the right edge of the taskbar */
+.wifi-popup {
+  position: fixed;
+  bottom: var(--taskbar-height);
+  right: 4px;
+  z-index: 1200;
+  width: 292px;
+  max-width: calc(100vw - 8px);
+  max-height: calc(100vh - var(--taskbar-height) - 8px);
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: var(--taskbar-bg);
+}
+
+.wifi-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 6px;
+  background-color: var(--title-active);
+  color: var(--title-text);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wifi-popup-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wifi-toggle-btn {
+  padding: 2px 8px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  background-color: var(--button-grey);
+  color: var(--text-primary);
+  cursor: var(--cursor-pointer);
+  flex-shrink: 0;
+}
+
+.wifi-toggle-btn.is-on {
+  background-color: #397f7d;
+  color: #ffffff;
+}
+
+.wifi-mascot-panel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background-color: var(--window-cream);
+}
+
+.wifi-mascot-panel--heartbroken {
+  background-color: #ebe1e1;
+}
+
+.wifi-mascot-panel--happy {
+  background-color: #e4efe8;
+}
+
+.wifi-mascot-panel--weak {
+  background-color: #efe9dc;
+}
+
+.wifi-mascot-icon {
+  flex-shrink: 0;
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.wifi-mascot-icon--happy {
+  animation: wifi-bounce 1.2s ease-in-out infinite;
+}
+
+.wifi-mascot-icon--connecting,
+.wifi-mascot-icon--stalking {
+  animation: wifi-wiggle 0.28s linear infinite;
+}
+
+.wifi-mascot-icon--weak,
+.wifi-mascot-icon--heartbroken,
+.wifi-mascot-icon--off {
+  opacity: 0.72;
+}
+
+.wifi-mascot-face {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background-color: #d5d5c5;
+  padding: 0 4px;
+  border: 1px solid var(--border-dark);
+}
+
+.wifi-mascot-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wifi-status-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wifi-status-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.wifi-reaction {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--border-dark);
+}
+
+.wifi-current-row,
+.wifi-networks-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.wifi-current-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wifi-mini-btn {
+  padding: 2px 7px;
+  background-color: var(--taskbar-bg);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: var(--cursor-pointer);
+  flex-shrink: 0;
+}
+
+.wifi-mini-btn:disabled {
+  color: var(--text-disabled);
+  cursor: var(--cursor-default);
+}
+
+.wifi-network-list {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  max-height: 205px;
+  overflow-y: auto;
+}
+
+.wifi-net-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 0;
+  border-bottom: 1px solid #e0e0d6;
+  background-color: #ffffff;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: var(--cursor-pointer);
+}
+
+.wifi-net-item:hover:not(:disabled) {
+  background-color: #e6ecf5;
+}
+
+.wifi-net-item.is-connected {
+  background-color: var(--selection-blue);
+  color: var(--highlight);
+}
+
+.wifi-net-item.is-connecting {
+  background-color: #f3ecd9;
+}
+
+.wifi-net-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wifi-net-name {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wifi-net-sub {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wifi-empty {
+  padding: 16px 10px;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--border-dark);
+}
+
+/* Signal bars */
+.wifi-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.wifi-bar {
+  width: 3px;
+  background-color: #c0c0b4;
+}
+
+.wifi-bar--1 { height: 4px; }
+.wifi-bar--2 { height: 7px; }
+.wifi-bar--3 { height: 10px; }
+.wifi-bar--4 { height: 14px; }
+
+.wifi-bar.is-on {
+  background-color: #2c7a52;
+}
+
+.wifi-net-item.is-connected .wifi-bar.is-on {
+  background-color: #9df0c2;
+}
+
+@keyframes wifi-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes wifi-wiggle {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-1px); }
+  75% { transform: translateX(1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wifi-mascot-icon--happy,
+  .wifi-mascot-icon--connecting,
+  .wifi-mascot-icon--stalking {
+    animation: none;
+  }
+}
