@@ -90,8 +90,8 @@
   background-color: #fdfbf2;
   color: var(--text-primary);
   font-family: var(--font-ui);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 21px;
+  line-height: 1.45;
   border-top: 2px solid var(--border-dark);
   border-left: 2px solid var(--border-dark);
   border-right: 2px solid var(--highlight);

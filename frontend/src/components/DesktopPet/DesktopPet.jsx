@@ -18,6 +18,7 @@ import {
   useVirusState,
   VIRUS_SIZE,
 } from '../Virus/virusWorld';
+import { playMeow, preloadMeow, unlockPetAudio } from './petSound';
 import './DesktopPet.css';
 
 const SLEEP_AFTER = 25000;
@@ -93,6 +94,9 @@ export function DesktopPet() {
 
   const changeState = useCallback((nextState) => {
     if (petStateRef.current === nextState) return;
+    if (petStateRef.current === PET_STATE.SLEEPING && nextState !== PET_STATE.SLEEPING) {
+      playMeow('sleepy');
+    }
     petStateRef.current = nextState;
     setPetState(nextState);
     frameIndexRef.current = 0;
@@ -150,6 +154,7 @@ export function DesktopPet() {
     const heart = Math.random() < 0.45;
     setShowHeart(heart);
     if (heart) {
+      playMeow('happy');
       heartTimerRef.current = window.setTimeout(() => setShowHeart(false), 1000);
     }
   }, [changeState, setFacing]);
@@ -168,6 +173,7 @@ export function DesktopPet() {
         draggedClickRef.current = true;
         movementRef.current = null;
         changeState(PET_STATE.DRAGGING);
+        if (Math.random() < 0.45) playMeow('surprised');
       }
 
       if (drag.isDragging) {
@@ -235,6 +241,8 @@ export function DesktopPet() {
       return;
     }
     const pointerX = event.detail === 0 ? xRef.current + PET_WIDTH / 2 : event.clientX;
+    unlockPetAudio();
+    playMeow('cute');
     startPlaying(pointerX);
   };
 
@@ -244,11 +252,13 @@ export function DesktopPet() {
     const handleVisibility = () => setIsPageVisible(document.visibilityState === 'visible');
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     const notePointerDown = (event) => {
+      unlockPetAudio();
       activityAtRef.current = Date.now();
       pointerXRef.current = event.clientX;
       pointerAtRef.current = activityAtRef.current;
     };
     const noteKeyDown = () => {
+      unlockPetAudio();
       activityAtRef.current = Date.now();
     };
     window.addEventListener('pointerdown', notePointerDown, { passive: true });
@@ -269,6 +279,24 @@ export function DesktopPet() {
     window.clearTimeout(heartTimerRef.current);
     heartTimerRef.current = window.setTimeout(() => setShowHeart(false), 1400);
   }, [virusState.victoryVersion]);
+
+  useEffect(() => {
+    preloadMeow();
+    let timerId = 0;
+
+    const scheduleIdleMeow = () => {
+      const delay = randomBetween(18000, 40000);
+      timerId = window.setTimeout(() => {
+        if (document.visibilityState === 'visible' && petStateRef.current === PET_STATE.IDLE) {
+          playMeow('idle');
+        }
+        scheduleIdleMeow();
+      }, delay);
+    };
+
+    scheduleIdleMeow();
+    return () => window.clearTimeout(timerId);
+  }, []);
 
   useEffect(() => {
     const images = [...new Set(FRAME_PATHS)].map((frameUrl) => {
