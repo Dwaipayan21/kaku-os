@@ -6,6 +6,7 @@ import { MenuBar } from './components/MenuBar/MenuBar';
 import { Desktop } from './components/Desktop/Desktop';
 import { Taskbar } from './components/Taskbar/Taskbar';
 import { CRTOverlay } from './components/CRTOverlay/CRTOverlay';
+import { DesktopPet } from './components/DesktopPet/DesktopPet';
 
 function DesktopShell({ onShutdown }) {
   const { openApp } = useWindows();
@@ -53,6 +54,7 @@ function DesktopShell({ onShutdown }) {
         onRefreshDesktop={handleRefreshDesktop}
       />
       <Desktop isBusy={isBusy} />
+      <DesktopPet />
       <Taskbar />
       {showShutdownConfirm ? (
         <ShutdownDialog
