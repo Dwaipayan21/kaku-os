@@ -10,6 +10,7 @@ const STORAGE_NET_KEY = 'kaku_wifi_network';
 
 const BASE_NETWORKS = [
   { id: 'neighbour-5g', name: 'Neighbour_5G', signal: 3, note: 'The obsession' },
+  { id: 'redhair-baddie', name: 'Redhair_Baddie', signal: 4, note: 'Out of your league' },
   { id: 'mom-watching', name: 'Mom_Is_Watching', signal: 4, note: 'Always online' },
   { id: 'pay-bill', name: 'PayYourWiFiBill', signal: 1, note: 'Barely breathing' },
   { id: 'not-hacking', name: 'Definitely_Not_Hacking', signal: 2, note: 'Totally legit' },
