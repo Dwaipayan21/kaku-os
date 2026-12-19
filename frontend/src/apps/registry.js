@@ -1,4 +1,5 @@
 import { withWindow } from '../components/Window/withWindow';
+import { InternetExplorer } from '../components/InternetExplorer/InternetExplorer';
 import { PlaceholderApp } from './PlaceholderApp';
 import { AboutApp } from './AboutApp';
 import { SadCalculatorApp } from './SadCalculatorApp';
@@ -7,6 +8,11 @@ import { NotepadApp } from './NotepadApp';
 import { SentientRecycleBinApp } from './SentientRecycleBinApp';
 
 const PlaceholderWindow = withWindow(PlaceholderApp, {
+  resizable: true,
+  statusBar: 'Ready',
+});
+
+const InternetExplorerWindow = withWindow(InternetExplorer, {
   resizable: true,
   statusBar: 'Ready',
 });
@@ -46,6 +52,14 @@ export const appRegistry = {
     allowMultiple: true,
     defaultSize: { width: 380, height: 240 },
     minSize: { width: 240, height: 170 },
+  },
+  'internet-explorer': {
+    component: InternetExplorerWindow,
+    title: 'Internet Explorer',
+    icon: 'internet-explorer',
+    allowMultiple: false,
+    defaultSize: { width: 640, height: 440 },
+    minSize: { width: 420, height: 300 },
   },
   about: {
     component: AboutWindow,
