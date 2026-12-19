@@ -98,6 +98,12 @@ export function SentientRecycleBinApp() {
   const [message, setMessage] = useState(() =>
     loadFiles().length > 0 ? MESSAGES.openingFull : MESSAGES.openingEmpty
   );
+  const [msgKey, setMsgKey] = useState(0);
+
+  const say = useCallback((text) => {
+    setMessage(text);
+    setMsgKey((k) => k + 1);
+  }, []);
 
   // Escape-and-catch state
   // phase: 'idle' | 'escaping' | 'caught' | 'confirm-delete'
@@ -187,8 +193,8 @@ export function SentientRecycleBinApp() {
   const triggerTaunt = useCallback(() => {
     const idx = tauntIndexRef.current % MESSAGES.escapeDodge.length;
     tauntIndexRef.current += 1;
-    setMessage(MESSAGES.escapeDodge[idx]);
-  }, []);
+    say(MESSAGES.escapeDodge[idx]);
+  }, [say]);
 
   const startDodge = useCallback(
     (avoidX = null, avoidY = null, showTaunt = true) => {
@@ -229,17 +235,17 @@ export function SentientRecycleBinApp() {
       clearEscapeTimers();
       setIsExhausted(true);
       setTimeLeftSec(0);
-      setMessage(MESSAGES.exhausted);
+      say(MESSAGES.exhausted);
     }, ESCAPE_DURATION_MS);
 
     return () => clearEscapeTimers();
-  }, [phase, isExhausted, moveMascotSafely, clearEscapeTimers]);
+  }, [phase, isExhausted, moveMascotSafely, clearEscapeTimers, say]);
 
   const toggleSelect = (id) => {
     setSelectedIds((prev) => {
       const exists = prev.includes(id);
       if (!exists && prev.length === 0) {
-        setMessage(MESSAGES.select);
+        say(MESSAGES.select);
       }
       return exists ? prev.filter((item) => item !== id) : [...prev, id];
     });
@@ -249,7 +255,7 @@ export function SentientRecycleBinApp() {
     if (validSelectedIds.length === 0) return;
     setFiles((prev) => prev.filter((f) => !validSelectedIds.includes(f.id)));
     setSelectedIds([]);
-    setMessage(MESSAGES.restoreOne);
+    say(MESSAGES.restoreOne);
   };
 
   const handleRestoreAll = () => {
@@ -257,7 +263,7 @@ export function SentientRecycleBinApp() {
     setFiles([]);
     setSelectedIds([]);
     setPhase('idle');
-    setMessage(MESSAGES.restoreAll);
+    say(MESSAGES.restoreAll);
   };
 
   const handleDeleteSelectedClick = () => {
@@ -269,7 +275,7 @@ export function SentientRecycleBinApp() {
     setFiles((prev) => prev.filter((f) => !validSelectedIds.includes(f.id)));
     setSelectedIds([]);
     setPhase('idle');
-    setMessage(MESSAGES.deleteOne);
+    say(MESSAGES.deleteOne);
   };
 
   const handleEmptyClick = () => {
@@ -280,7 +286,7 @@ export function SentientRecycleBinApp() {
     setIsExhausted(false);
     setTimeLeftSec(ESCAPE_DURATION_MS / 1000);
     setPhase('escaping');
-    setMessage(MESSAGES.escapeStart);
+    say(MESSAGES.escapeStart);
     requestAnimationFrame(() => moveMascotSafely());
   };
 
@@ -316,7 +322,7 @@ export function SentientRecycleBinApp() {
     clearEscapeTimers();
     setIsExhausted(false);
     setPhase('caught');
-    setMessage(MESSAGES.caught);
+    say(MESSAGES.caught);
   };
 
   const confirmEmptyBin = () => {
@@ -326,7 +332,7 @@ export function SentientRecycleBinApp() {
     setPhase('idle');
     setDodges(0);
     setIsExhausted(false);
-    setMessage(MESSAGES.emptied);
+    say(MESSAGES.emptied);
   };
 
   const cancelAction = () => {
@@ -340,7 +346,7 @@ export function SentientRecycleBinApp() {
     setFiles(SAMPLE_FILES);
     setSelectedIds([]);
     setPhase('idle');
-    setMessage(MESSAGES.refill);
+    say(MESSAGES.refill);
   };
 
   const isEscaping = phase === 'escaping';
@@ -355,7 +361,12 @@ export function SentientRecycleBinApp() {
           className="rbin-header-icon"
           draggable="false"
         />
-        <div className="rbin-mood" role="status" aria-live="polite">
+        <div
+          key={msgKey}
+          className={`rbin-mood ${isEscaping && !isExhausted ? 'rbin-mood--dramatic' : ''}`}
+          role="status"
+          aria-live="polite"
+        >
           {message}
         </div>
       </div>

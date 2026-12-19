@@ -54,20 +54,28 @@
 .angry-clock-mood {
   flex: 1;
   min-width: 0;
-  min-height: 34px;
-  padding: 4px 8px;
+  min-height: 60px;
+  padding: 8px 12px;
   display: flex;
   align-items: center;
-  background-color: #6e271b;
-  border-top: 2px solid #3d140e;
-  border-left: 2px solid #3d140e;
-  border-right: 2px solid #d47b59;
-  border-bottom: 2px solid #d47b59;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.25;
-  color: #fff0df;
+  background-color: #f1f5fc;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #6b81a8;
+  border-bottom: 2px solid #6b81a8;
+  outline: 2px solid #304d87;
+  font-family: var(--font-content);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #304d87;
+  overflow-wrap: break-word;
+  animation: angry-pop 0.24s ease-out;
+}
+
+@keyframes angry-pop {
+  from { transform: translateY(3px) scale(0.98); opacity: 0.7; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
 }
 
 .angry-alert {

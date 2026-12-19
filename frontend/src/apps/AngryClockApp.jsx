@@ -5,28 +5,107 @@ import './AngryClockApp.css';
 const ALARM_STORAGE_KEY = 'kaku_angry_clock_alarms';
 
 const MESSAGES = {
-  opening: 'FINALLY! Someone remembered time exists.',
+  opening: [
+    'FINALLY! Someone remembered deadlines exist.',
+    'Oh look who showed up. Right after wasting an hour.',
+    'TIME IS PASSING. JUST IN CASE YOU MISSED IT.',
+  ],
   idle: [
     'TIME IS PASSING. JUST SO YOU KNOW.',
     "STOP STARING AT ME. I'M WORKING.",
-    'TICK. TOCK. HURRY UP.',
-    'MY GEARS ARE BURNING.',
+    'TICK. TOCK. YOUR DEADLINE IS CLOSER.',
+    'Every second you stare at me is a second your syllabus wins.',
   ],
-  switchTab: 'MAKE UP YOUR MIND!',
-  switchView: 'STILL PICKING A VIEW? FINE.',
-  alarmAdd: 'OH GREAT. MORE RESPONSIBILITY.',
-  alarmToggleOn: 'ANOTHER ALARM? SERIOUSLY?',
-  alarmToggleOff: 'FINE. SLEEP FOREVER THEN.',
-  alarmDelete: 'ONE LESS THING TO SCREAM ABOUT.',
-  alarmDismiss: 'YOU COULD HAVE WOKEN UP EARLIER.',
-  alarmRing: 'WAKE UP! RIGHT NOW!',
-  timerStart: 'STARTING. DO NOT DISTURB ME.',
-  timerPause: 'PICK A LANE. RUN OR STOP.',
-  timerReset: 'BACK TO ZERO. TYPICAL.',
-  timerDone: "TIME'S UP! I TOLD YOU!",
-  stopwatchLong: 'ARE WE RUNNING A MARATHON OR WHAT?',
-  stopwatchReset: 'ALL THAT RUNNING FOR NOTHING.',
+  switchTab: [
+    'MAKE UP YOUR MIND!',
+    'Clicking tabs is not productivity, legend.',
+    'Oh sure, explore everything EXCEPT your work.',
+  ],
+  switchView: [
+    'STILL PICKING A VIEW? FINE.',
+    'Analog, digital — either way, you are LATE.',
+    'The font changes. Your deadline does not.',
+  ],
+  alarmAdd: [
+    'OH GREAT. MORE RESPONSIBILITY.',
+    'Setting an alarm you will snooze 7 times. Brave.',
+    'Alarm added. Snooze regret scheduled.',
+  ],
+  alarmToggleOn: [
+    'ANOTHER ALARM? SERIOUSLY?',
+    'Fine. I will scream at you when the time comes.',
+  ],
+  alarmToggleOff: [
+    'FINE. SLEEP FOREVER THEN.',
+    'Bold move. Hope your professor is forgiving.',
+  ],
+  alarmDelete: [
+    'ONE LESS THING TO SCREAM ABOUT.',
+    'Deleting alarms will not delete tomorrow.',
+  ],
+  alarmDismiss: [
+    'YOU COULD HAVE WOKEN UP EARLIER.',
+    'You silenced me, not your responsibilities.',
+    'Dismissed. Now actually get out of bed.',
+  ],
+  alarmRing: [
+    'GET UP! YOUR BED IS NOT GOING TO BUILD YOUR CAREER.',
+    'WAKE UP, LEGEND. YOUR DREAMS ARE GETTING BORED.',
+    'RISE AND SHINE! MOSTLY RISE. THE SHINE IS OPTIONAL.',
+    'I HAVE BEEN SCREAMING. YOUR NEIGHBOURS ARE NOW AWAKE TOO.',
+  ],
+  timerStart: [
+    'STARTING. YOU BETTER NOT TURN THIS INTO FIVE HOURS.',
+    'Starting your countdown to disappointment.',
+    "Let's see if you can finish ONE thing on time.",
+    'Timer started. Your excuses have also started.',
+  ],
+  timerPause: [
+    "PAUSING? THE DEADLINE ISN'T PAUSING, GENIUS.",
+    'Ah yes. Productivity has left the building.',
+    'Taking a break from doing nothing. Inspirational.',
+  ],
+  timerReset: [
+    'Again?! At this point, even your timer needs therapy.',
+    'RESETTING YOUR LIFE WOULD BE MORE USEFUL.',
+    'New attempt. Same questionable discipline.',
+  ],
+  timerDone: [
+    "TIME'S UP! I TOLD YOU!",
+    'CONGRATULATIONS. YOU RAN OUT OF TIME. AGAIN.',
+    'BEEP BEEP! EXCUSES EXPIRED!',
+  ],
+  stopwatchStart: [
+    'Look at you. Measuring the time you spend doing absolutely nothing.',
+    'Starting stopwatch. Let the procrastination begin.',
+    'This is the closest you have come to running.',
+  ],
+  stopwatchLong: [
+    'ARE WE RUNNING A MARATHON OR WHAT?',
+    'Congratulations. You have wasted another thirty seconds.',
+    'Even my second hand is tired of you.',
+  ],
+  stopwatchReset: [
+    'ALL THAT RUNNING FOR NOTHING.',
+    'Erasing the evidence of your wasted time.',
+  ],
+  rare: [
+    'You can close me. You cannot close your deadlines.',
+    'Time will remember this betrayal.',
+    'I am just hands and anger. Mostly anger.',
+  ],
 };
+
+function pickAngryLine(pool, recentRef) {
+  if (!Array.isArray(pool)) return pool;
+  if (pool.length === 1) return pool[0];
+  const recent = recentRef.current;
+  const candidates = pool.filter((line) => !recent.includes(line));
+  const source = candidates.length > 0 ? candidates : pool;
+  const line = source[Math.floor(Math.random() * source.length)];
+  recentRef.current = [...recent.slice(-5), line];
+  return line;
+}
 
 const TABS = [
   { id: 'clock', label: 'Clock' },
@@ -203,8 +282,9 @@ export function AngryClockApp() {
 
   // Personality
   const [mood, setMood] = useState('annoyed');
-  const [message, setMessage] = useState(MESSAGES.opening);
-  const idleIndexRef = useRef(0);
+  const [message, setMessage] = useState(MESSAGES.opening[0]);
+  const [msgKey, setMsgKey] = useState(0);
+  const recentRef = useRef([MESSAGES.opening[0]]);
 
   // Alarms
   const [alarms, setAlarms] = useState(loadAlarms);
@@ -228,9 +308,11 @@ export function AngryClockApp() {
   const swAccumulatedRef = useRef(0);
   const swWarnedRef = useRef(false);
 
-  const say = useCallback((text, nextMood = 'annoyed') => {
-    setMessage(text);
+  const say = useCallback((pool, nextMood = 'annoyed') => {
+    const line = Math.random() < 0.08 ? pickAngryLine(MESSAGES.rare, recentRef) : pickAngryLine(pool, recentRef);
+    setMessage(line);
     setMood(nextMood);
+    setMsgKey((k) => k + 1);
   }, []);
 
   // Persist alarms
@@ -242,9 +324,9 @@ export function AngryClockApp() {
   useEffect(() => {
     const id = setInterval(() => {
       if (ringingAlarm || timerFinished) return;
-      idleIndexRef.current = (idleIndexRef.current + 1) % MESSAGES.idle.length;
-      setMessage(MESSAGES.idle[idleIndexRef.current]);
-      setMood(idleIndexRef.current % 2 === 0 ? 'annoyed' : 'furious');
+      setMessage(pickAngryLine(MESSAGES.idle, recentRef));
+      setMood((prev) => (prev === 'annoyed' ? 'furious' : 'annoyed'));
+      setMsgKey((k) => k + 1);
     }, 22000);
     return () => clearInterval(id);
   }, [ringingAlarm, timerFinished]);
@@ -406,6 +488,7 @@ export function AngryClockApp() {
 
     swStartRef.current = Date.now();
     setSwRunning(true);
+    say(MESSAGES.stopwatchStart, 'annoyed');
   };
 
   const handleSwReset = () => {
@@ -443,7 +526,7 @@ export function AngryClockApp() {
             draggable="false"
           />
         </div>
-        <div className="angry-clock-mood" role="status" aria-live="polite">
+        <div key={msgKey} className="angry-clock-mood" role="status" aria-live="polite">
           {message}
         </div>
       </div>
