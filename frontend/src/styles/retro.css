@@ -1,0 +1,71 @@
+/* 3D Bevel System */
+.bevel-raised {
+  border-top: 2px solid var(--highlight);
+  border-left: 2px solid var(--highlight);
+  border-right: 2px solid var(--border-dark);
+  border-bottom: 2px solid var(--border-dark);
+}
+
+.bevel-sunken {
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--highlight);
+  border-bottom: 2px solid var(--highlight);
+}
+
+/* Retro Button */
+.retro-button {
+  background-color: var(--button-grey);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 12px;
+  border-top: 2px solid var(--highlight);
+  border-left: 2px solid var(--highlight);
+  border-right: 2px solid var(--border-dark);
+  border-bottom: 2px solid var(--border-dark);
+  outline: 1px solid var(--border-black);
+  cursor: var(--cursor-pointer);
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.retro-button:active:not(:disabled),
+.retro-button.is-active {
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--highlight);
+  border-bottom: 2px solid var(--highlight);
+  padding: 7px 11px 5px 13px;
+}
+
+.retro-button:focus-visible {
+  outline: 1px dotted var(--border-black);
+  outline-offset: -4px;
+}
+
+.retro-button:disabled {
+  color: var(--text-disabled);
+  cursor: var(--cursor-default);
+}
+
+/* Retro Window Frame */
+.retro-window {
+  background-color: var(--window-cream);
+  border-top: 3px solid var(--highlight);
+  border-left: 3px solid var(--highlight);
+  border-right: 3px solid var(--border-dark);
+  border-bottom: 3px solid var(--border-dark);
+  outline: 1px solid var(--border-black);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+}
+
+/* Busy Cursor Utility */
+.cursor-busy,
+.cursor-busy * {
+  cursor: var(--cursor-busy) !important;
+}

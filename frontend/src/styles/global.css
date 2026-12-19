@@ -1,0 +1,85 @@
+/* Global Reset & Retro OS Defaults */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+:root {
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 16 16'%3E%3Cpolygon points='1,1 1,13 4,10 6,15 8,14 6,9 10,9' fill='%23ffffff' stroke='%23202020' stroke-width='1.2' stroke-linejoin='miter'/%3E%3C/svg%3E") 1 1, auto;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 16 16'%3E%3Cpath d='M5,1 L7,1 L7,6 L9,6 L9,7 L11,7 L11,8 L13,8 L13,12 L11,15 L5,15 L3,11 L3,9 L5,9 Z' fill='%23ffffff' stroke='%23202020' stroke-width='1.1'/%3E%3C/svg%3E") 5 1, pointer;
+  --cursor-busy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 16 16'%3E%3Crect x='3' y='1' width='10' height='2' fill='%23202020'/%3E%3Crect x='3' y='13' width='10' height='2' fill='%23202020'/%3E%3Cpolygon points='4,3 12,3 9,8 12,13 4,13 7,8' fill='%23eaeadd' stroke='%23202020' stroke-width='1'/%3E%3Crect x='6' y='10' width='4' height='2' fill='%23304D87'/%3E%3C/svg%3E") 8 8, wait;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--desktop-teal);
+  color: var(--text-primary);
+  font-family: var(--font-content);
+  font-size: 16px;
+  cursor: var(--cursor-default);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+}
+
+img,
+svg {
+  image-rendering: pixelated;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: var(--cursor-pointer);
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background-color: var(--selection-blue);
+  color: var(--highlight);
+}
+
+/* Retro Scrollbars */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--scrollbar-track);
+  border-left: 1px solid var(--border-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--button-grey);
+  border-top: 2px solid var(--highlight);
+  border-left: 2px solid var(--highlight);
+  border-right: 2px solid var(--border-dark);
+  border-bottom: 2px solid var(--border-dark);
+}
+
+::-webkit-scrollbar-button:single-button {
+  background-color: var(--button-grey);
+  display: block;
+  height: 16px;
+  width: 16px;
+  border-top: 2px solid var(--highlight);
+  border-left: 2px solid var(--highlight);
+  border-right: 2px solid var(--border-dark);
+  border-bottom: 2px solid var(--border-dark);
+}
+
+::-webkit-scrollbar-corner {
+  background-color: var(--button-grey);
+}

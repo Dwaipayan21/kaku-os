@@ -1,0 +1,38 @@
+:root {
+  /* Core RetroOS Palette */
+  --desktop-teal: #397F7D;
+  --desktop-teal-dark: #286766;
+  --desktop-teal-light: #55918D;
+  --window-cream: #EAEADD;
+  --title-active: #484848;
+  --title-inactive: #888888;
+  --title-text: #F5F5E8;
+  --button-grey: #C9C9BB;
+  --menubar-grey: #D5D5C5;
+  --taskbar-grey: #D0D0C3;
+  --border-dark: #555555;
+  --border-black: #202020;
+  --highlight: #FFFFFF;
+  --selection-blue: #304D87;
+  --folder-yellow: #E4C64E;
+
+  /* Supporting Tokens */
+  --shadow-hard: #222222;
+  --text-primary: #1A1A1A;
+  --text-disabled: #7D7D72;
+  --scrollbar-track: #B8B8AA;
+  --scrollbar-thumb: #88887C;
+  --boot-bg: #000000;
+  --boot-text: #D8D8C8;
+  --boot-accent: #55918D;
+  --danger-red: #9E2A2B;
+
+  /* Typography */
+  --font-content: 'VT323', 'Courier New', monospace;
+  --font-ui: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-pixel: 'Press Start 2P', monospace;
+
+  /* Layout Dimensions */
+  --menubar-height: 30px;
+  --taskbar-height: 48px;
+}

@@ -1,0 +1,91 @@
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 90000;
+  background-color: var(--boot-bg);
+  color: var(--boot-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 32px;
+  font-family: var(--font-content);
+  user-select: none;
+}
+
+.boot-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.boot-logo {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--highlight);
+}
+
+.boot-sub {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--boot-accent);
+}
+
+.boot-log {
+  flex: 1;
+  margin-top: 24px;
+  font-size: 20px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.boot-line {
+  margin: 2px 0;
+}
+
+.boot-cursor {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  background-color: var(--boot-text);
+  vertical-align: middle;
+  margin-left: 4px;
+  animation: boot-blink 0.8s steps(2, end) infinite;
+}
+
+@keyframes boot-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.boot-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 460px;
+}
+
+.boot-progress-track {
+  height: 22px;
+  padding: 3px;
+  border: 2px solid var(--boot-text);
+  background-color: var(--boot-bg);
+  display: flex;
+  gap: 3px;
+}
+
+.boot-progress-block {
+  flex: 1;
+  background-color: var(--boot-accent);
+}
+
+.boot-hint {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--title-inactive);
+}
