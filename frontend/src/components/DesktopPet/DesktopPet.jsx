@@ -11,11 +11,21 @@ import {
   randomBetween,
   WALK_SPEED,
 } from './PetAnimation';
+import {
+  hitVirus,
+  nearestVirus,
+  updatePetX,
+  useVirusState,
+  VIRUS_SIZE,
+} from '../Virus/virusWorld';
 import './DesktopPet.css';
 
 const SLEEP_AFTER = 25000;
 const LOOK_DISTANCE = 165;
 const GRAVITY = 1800;
+const FIGHT_SPEED = 190;
+const FIGHT_RANGE = 60;
+const HIT_INTERVAL = 0.45;
 const FRAME_PATHS = Object.values(PET_FRAMES).flat();
 
 export function DesktopPet() {
@@ -23,6 +33,7 @@ export function DesktopPet() {
   const [petState, setPetState] = useState(PET_STATE.IDLE);
   const [isPageVisible, setIsPageVisible] = useState(() => document.visibilityState === 'visible');
   const [showHeart, setShowHeart] = useState(false);
+  const virusState = useVirusState();
   const petLayerRef = useRef(null);
   const petRef = useRef(null);
   const spriteRef = useRef(null);
@@ -48,12 +59,20 @@ export function DesktopPet() {
   const currentFrameUrlRef = useRef(PET_FRAMES[PET_STATE.IDLE][0]);
   const preloadedImagesRef = useRef([]);
   const heartTimerRef = useRef(null);
+  const lastVictoryRef = useRef(virusState.victoryVersion);
+  const fightTargetRef = useRef(null);
+  const fightHitElapsedRef = useRef(0);
+  const combatJumpRef = useRef(0);
+  const combatJumpVelocityRef = useRef(0);
+  const combatShakeXRef = useRef(0);
+  const combatShakeRotationRef = useRef(0);
 
   const applyPosition = useCallback(() => {
     if (petRef.current) {
       petRef.current.style.transform =
-        `translate3d(${xRef.current}px, ${yOffsetRef.current}px, 0)`;
+        `translate3d(${xRef.current + combatShakeXRef.current}px, ${yOffsetRef.current + combatJumpRef.current}px, 0) rotate(${combatShakeRotationRef.current}deg)`;
     }
+    updatePetX(xRef.current + PET_WIDTH / 2);
   }, []);
 
   const setFacing = useCallback((direction) => {
@@ -183,6 +202,10 @@ export function DesktopPet() {
     if (event.button !== 0) return;
     activityAtRef.current = Date.now();
     draggedClickRef.current = false;
+    combatShakeXRef.current = 0;
+    combatShakeRotationRef.current = 0;
+    combatJumpRef.current = 0;
+    combatJumpVelocityRef.current = 0;
     dragRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -217,6 +240,7 @@ export function DesktopPet() {
 
   useEffect(() => {
     activityAtRef.current = Date.now();
+    updatePetX(initialX + PET_WIDTH / 2);
     const handleVisibility = () => setIsPageVisible(document.visibilityState === 'visible');
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     const notePointerDown = (event) => {
@@ -236,7 +260,15 @@ export function DesktopPet() {
       window.removeEventListener('keydown', noteKeyDown);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [handlePointerMove]);
+  }, [handlePointerMove, initialX]);
+
+  useEffect(() => {
+    if (virusState.victoryVersion === lastVictoryRef.current) return;
+    lastVictoryRef.current = virusState.victoryVersion;
+    setShowHeart(true);
+    window.clearTimeout(heartTimerRef.current);
+    heartTimerRef.current = window.setTimeout(() => setShowHeart(false), 1400);
+  }, [virusState.victoryVersion]);
 
   useEffect(() => {
     const images = [...new Set(FRAME_PATHS)].map((frameUrl) => {
@@ -281,53 +313,123 @@ export function DesktopPet() {
       lastTimestamp = timestamp;
       let positionChanged = false;
       const state = petStateRef.current;
+      const target = nearestVirus(
+        xRef.current + PET_WIDTH / 2,
+        fightTargetRef.current
+      );
+      const userIsDragging =
+        state === PET_STATE.DRAGGING || Boolean(dragRef.current?.isDragging);
+      const isFighting =
+        target && !userIsDragging && state !== PET_STATE.FALLING;
+      const priorShakeX = combatShakeXRef.current;
+      const priorShakeRotation = combatShakeRotationRef.current;
 
-      if (state === PET_STATE.IDLE) {
-        if (Date.now() - activityAtRef.current >= SLEEP_AFTER) {
-          isLookingRef.current = false;
-          changeState(PET_STATE.SLEEPING);
-        } else {
-          idleRemainingRef.current -= delta;
-          if (idleRemainingRef.current <= 0) {
-            startWalking(Date.now() - pointerAtRef.current < 1800);
-          }
+      if (combatJumpVelocityRef.current !== 0 || combatJumpRef.current !== 0) {
+        combatJumpVelocityRef.current += 1100 * delta;
+        combatJumpRef.current += combatJumpVelocityRef.current * delta;
+        if (combatJumpRef.current >= 0) {
+          combatJumpRef.current = 0;
+          combatJumpVelocityRef.current = 0;
         }
-      } else if (state === PET_STATE.WALKING) {
-        const movement = movementRef.current;
-        if (movement) {
-          movement.elapsed += delta;
-          const progress = Math.min(1, movement.elapsed / movement.duration);
-          const easedProgress = easeInOutSine(progress);
-          xRef.current = movement.from + (movement.to - movement.from) * easedProgress;
-          positionChanged = true;
-          if (progress >= 1) {
-            xRef.current = movement.to;
-            movementRef.current = null;
-            changeState(PET_STATE.IDLE);
-          }
-        } else {
-          changeState(PET_STATE.IDLE);
-        }
-      } else if (state === PET_STATE.PLAYING) {
-        playRemainingRef.current -= delta;
-        if (playRemainingRef.current <= 0) changeState(PET_STATE.IDLE);
-      } else if (state === PET_STATE.FALLING) {
-        fallVelocityRef.current += GRAVITY * delta;
-        yOffsetRef.current += fallVelocityRef.current * delta;
         positionChanged = true;
-        if (yOffsetRef.current >= 0) {
-          yOffsetRef.current = 0;
-          if (fallBouncesRef.current === 0 && fallVelocityRef.current > 140) {
-            fallVelocityRef.current *= -0.26;
-            fallBouncesRef.current = 1;
+      }
+
+      if (isFighting) {
+        activityAtRef.current = Date.now();
+        isLookingRef.current = false;
+        movementRef.current = null;
+
+        if (fightTargetRef.current !== target.id) {
+          fightTargetRef.current = target.id;
+          fightHitElapsedRef.current = 0;
+        }
+
+        const distance = target.x + VIRUS_SIZE / 2 - (xRef.current + PET_WIDTH / 2);
+        const direction = distance < 0 ? -1 : 1;
+        setFacing(direction);
+
+        if (Math.abs(distance) > FIGHT_RANGE) {
+          fightHitElapsedRef.current = 0;
+          changeState(PET_STATE.WALKING);
+          xRef.current = clampPetX(
+            xRef.current + direction * FIGHT_SPEED * delta,
+            window.innerWidth
+          );
+          positionChanged = true;
+        } else {
+          changeState(PET_STATE.PLAYING);
+          fightHitElapsedRef.current += delta;
+          if (fightHitElapsedRef.current >= HIT_INTERVAL) {
+            fightHitElapsedRef.current -= HIT_INTERVAL;
+            if (hitVirus(target.id) && target.isFlyer) {
+              combatJumpVelocityRef.current = -135;
+            }
+          }
+        }
+      } else {
+        fightTargetRef.current = null;
+        fightHitElapsedRef.current = 0;
+
+        if (state === PET_STATE.IDLE) {
+          if (Date.now() - activityAtRef.current >= SLEEP_AFTER) {
+            isLookingRef.current = false;
+            changeState(PET_STATE.SLEEPING);
           } else {
-            fallVelocityRef.current = 0;
+            idleRemainingRef.current -= delta;
+            if (idleRemainingRef.current <= 0) {
+              startWalking(Date.now() - pointerAtRef.current < 1800);
+            }
+          }
+        } else if (state === PET_STATE.WALKING) {
+          const movement = movementRef.current;
+          if (movement) {
+            movement.elapsed += delta;
+            const progress = Math.min(1, movement.elapsed / movement.duration);
+            const easedProgress = easeInOutSine(progress);
+            xRef.current = movement.from + (movement.to - movement.from) * easedProgress;
+            positionChanged = true;
+            if (progress >= 1) {
+              xRef.current = movement.to;
+              movementRef.current = null;
+              changeState(PET_STATE.IDLE);
+            }
+          } else {
             changeState(PET_STATE.IDLE);
+          }
+        } else if (state === PET_STATE.PLAYING) {
+          playRemainingRef.current -= delta;
+          if (playRemainingRef.current <= 0) changeState(PET_STATE.IDLE);
+        } else if (state === PET_STATE.FALLING) {
+          fallVelocityRef.current += GRAVITY * delta;
+          yOffsetRef.current += fallVelocityRef.current * delta;
+          positionChanged = true;
+          if (yOffsetRef.current >= 0) {
+            yOffsetRef.current = 0;
+            if (fallBouncesRef.current === 0 && fallVelocityRef.current > 140) {
+              fallVelocityRef.current *= -0.26;
+              fallBouncesRef.current = 1;
+            } else {
+              fallVelocityRef.current = 0;
+              changeState(PET_STATE.IDLE);
+            }
           }
         }
       }
 
-      if (positionChanged) applyPosition();
+      const nearbyVirus = nearestVirus(xRef.current + PET_WIDTH / 2);
+      const isShaken = nearbyVirus &&
+        Math.abs(nearbyVirus.x + VIRUS_SIZE / 2 - (xRef.current + PET_WIDTH / 2)) < 40;
+      combatShakeXRef.current = isShaken ? Math.sin(timestamp * 0.08) * 1.5 : 0;
+      combatShakeRotationRef.current = isShaken ? Math.sin(timestamp * 0.11) * 1.5 : 0;
+
+      if (
+        positionChanged ||
+        isShaken ||
+        priorShakeX !== 0 ||
+        priorShakeRotation !== 0
+      ) {
+        applyPosition();
+      }
 
       const nextGroup = petStateRef.current === PET_STATE.IDLE && isLookingRef.current
         ? 'look'
@@ -354,7 +456,7 @@ export function DesktopPet() {
 
     animationFrame = window.requestAnimationFrame(animate);
     return () => window.cancelAnimationFrame(animationFrame);
-  }, [applyFrame, applyPosition, changeState, isPageVisible, startWalking]);
+  }, [applyFrame, applyPosition, changeState, isPageVisible, setFacing, startWalking]);
 
   useEffect(() => () => {
     window.clearTimeout(heartTimerRef.current);
