@@ -32,7 +32,14 @@
   --font-ui: 'IBM Plex Mono', 'Courier New', monospace;
   --font-pixel: 'Press Start 2P', monospace;
 
+  /* Taskbar & Win9x Bevel Tokens */
+  --taskbar-bg: #C0C0C0;
+  --bevel-light: #FFFFFF;
+  --bevel-mid-light: #DFDFDF;
+  --bevel-dark: #808080;
+  --bevel-darkest: #404040;
+
   /* Layout Dimensions */
-  --menubar-height: 30px;
   --taskbar-height: 48px;
+  --wallpaper-dim: 0;
 }

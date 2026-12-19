@@ -5,7 +5,7 @@ export function TaskbarButton({ win, isActive, onClick }) {
   return (
     <button
       type="button"
-      className={`taskbar-btn ${isActive ? 'is-active' : ''} ${
+      className={`taskbar-btn raised ${isActive ? 'sunken-state is-active' : ''} ${
         win.isMinimized ? 'is-minimized' : ''
       }`}
       onClick={onClick}

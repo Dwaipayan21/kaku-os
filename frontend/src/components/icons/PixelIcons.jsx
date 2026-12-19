@@ -198,6 +198,99 @@ export function PixelIcon({ name = 'placeholder', size = 44 }) {
         </SvgIcon>
       );
 
+    case 'kaku':
+      return (
+        <SvgIcon size={size}>
+          {/* 4-pane KAKU OS pixel flag */}
+          <rect x="1" y="1" width="14" height="14" fill={PALETTE.black} />
+          <rect x="2" y="2" width="5" height="5" fill={PALETTE.teal} />
+          <rect x="9" y="2" width="5" height="5" fill={PALETTE.yellow} />
+          <rect x="2" y="9" width="5" height="5" fill={PALETTE.blue} />
+          <rect x="9" y="9" width="5" height="5" fill={PALETTE.cream} />
+          <rect x="7" y="2" width="2" height="12" fill={PALETTE.black} />
+          <rect x="2" y="7" width="12" height="2" fill={PALETTE.black} />
+        </SvgIcon>
+      );
+
+    case 'search':
+      return (
+        <SvgIcon size={size}>
+          {/* Pixel magnifying glass */}
+          <rect x="4" y="2" width="5" height="1" fill={PALETTE.black} />
+          <rect x="3" y="3" width="1" height="1" fill={PALETTE.black} />
+          <rect x="9" y="3" width="1" height="1" fill={PALETTE.black} />
+          <rect x="2" y="4" width="1" height="5" fill={PALETTE.black} />
+          <rect x="10" y="4" width="1" height="5" fill={PALETTE.black} />
+          <rect x="3" y="9" width="1" height="1" fill={PALETTE.black} />
+          <rect x="9" y="9" width="1" height="1" fill={PALETTE.black} />
+          <rect x="4" y="10" width="5" height="1" fill={PALETTE.black} />
+          <rect x="4" y="4" width="5" height="5" fill={PALETTE.tealLight} />
+          <rect x="4" y="4" width="2" height="2" fill={PALETTE.white} />
+          <rect x="10" y="10" width="2" height="2" fill={PALETTE.darkGrey} />
+          <rect x="12" y="12" width="2" height="2" fill={PALETTE.black} />
+        </SvgIcon>
+      );
+
+    case 'programs':
+      return (
+        <SvgIcon size={size}>
+          <rect x="2" y="3" width="5" height="2" fill={PALETTE.yellow} />
+          <rect x="1" y="4" width="14" height="9" fill={PALETTE.yellow} />
+          <rect x="2" y="2" width="5" height="1" fill={PALETTE.black} />
+          <rect x="1" y="3" width="1" height="10" fill={PALETTE.black} />
+          <rect x="14" y="4" width="1" height="9" fill={PALETTE.black} />
+          <rect x="1" y="13" width="14" height="1" fill={PALETTE.black} />
+          <rect x="5" y="6" width="6" height="5" fill={PALETTE.blue} />
+          <rect x="6" y="7" width="4" height="3" fill={PALETTE.white} />
+        </SvgIcon>
+      );
+
+    case 'settings':
+      return (
+        <SvgIcon size={size}>
+          <rect x="6" y="2" width="4" height="12" fill={PALETTE.grey} />
+          <rect x="2" y="6" width="12" height="4" fill={PALETTE.grey} />
+          <rect x="4" y="4" width="8" height="8" fill={PALETTE.darkGrey} />
+          <rect x="6" y="6" width="4" height="4" fill={PALETTE.cream} />
+          <rect x="7" y="7" width="2" height="2" fill={PALETTE.black} />
+        </SvgIcon>
+      );
+
+    case 'windows':
+      return (
+        <SvgIcon size={size}>
+          <rect x="2" y="2" width="9" height="8" fill={PALETTE.cream} />
+          <rect x="2" y="2" width="9" height="2" fill={PALETTE.darkGrey} />
+          <rect x="5" y="6" width="9" height="8" fill={PALETTE.cream} />
+          <rect x="5" y="6" width="9" height="2" fill={PALETTE.blue} />
+          <rect x="5" y="13" width="9" height="1" fill={PALETTE.black} />
+          <rect x="13" y="6" width="1" height="8" fill={PALETTE.black} />
+        </SvgIcon>
+      );
+
+    case 'restart':
+      return (
+        <SvgIcon size={size}>
+          <rect x="4" y="3" width="8" height="2" fill={PALETTE.teal} />
+          <rect x="3" y="5" width="2" height="6" fill={PALETTE.teal} />
+          <rect x="11" y="5" width="2" height="6" fill={PALETTE.teal} />
+          <rect x="4" y="11" width="8" height="2" fill={PALETTE.teal} />
+          <rect x="10" y="2" width="3" height="3" fill={PALETTE.black} />
+        </SvgIcon>
+      );
+
+    case 'shutdown':
+      return (
+        <SvgIcon size={size}>
+          <rect x="7" y="2" width="2" height="6" fill={PALETTE.black} />
+          <rect x="4" y="4" width="2" height="2" fill={PALETTE.black} />
+          <rect x="10" y="4" width="2" height="2" fill={PALETTE.black} />
+          <rect x="3" y="6" width="2" height="5" fill={PALETTE.black} />
+          <rect x="11" y="6" width="2" height="5" fill={PALETTE.black} />
+          <rect x="4" y="11" width="8" height="2" fill={PALETTE.black} />
+        </SvgIcon>
+      );
+
     case 'drive':
       return (
         <SvgIcon size={size}>

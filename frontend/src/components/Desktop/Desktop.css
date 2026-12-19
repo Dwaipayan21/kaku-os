@@ -4,37 +4,19 @@
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background-color: var(--desktop-teal);
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.035) 0px,
-      rgba(255, 255, 255, 0.035) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.06) 0px,
-      rgba(0, 0, 0, 0.06) 1px,
-      transparent 1px,
-      transparent 3px
-    );
+  background: transparent;
 }
 
 .desktop-workspace {
   position: fixed;
-  top: var(--menubar-height);
-  bottom: var(--taskbar-height);
-  left: 0;
-  right: 0;
+  inset: 0 0 var(--taskbar-height) 0;
   overflow: hidden;
 }
 
 .desktop-icons-layer {
   position: absolute;
   inset: 0;
-  padding: 16px;
+  padding: 46px 16px 16px 16px;
   display: flex;
   justify-content: space-between;
   pointer-events: none;
@@ -83,7 +65,11 @@
   line-height: 1.1;
   padding: 1px 5px;
   color: var(--highlight);
-  text-shadow: 1px 1px 0 var(--border-black);
+  text-shadow:
+    1px 0 var(--border-black),
+    -1px 0 var(--border-black),
+    0 1px var(--border-black),
+    0 -1px var(--border-black);
   text-align: center;
   word-break: break-word;
 }
@@ -96,7 +82,7 @@
 
 @media (max-width: 767px) {
   .desktop-icons-layer {
-    padding: 10px;
+    padding: 40px 10px 10px 10px;
   }
 
   .desktop-icons-column {

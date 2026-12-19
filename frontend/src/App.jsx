@@ -1,68 +1,17 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { WindowProvider, useWindows } from './context/WindowContext';
+import { useState, useCallback } from 'react';
+import { WindowProvider } from './context/WindowContext';
 import { BootScreen } from './components/Boot/BootScreen';
-import { ShutdownDialog, ShutdownScreen } from './components/Boot/ShutdownModal';
-import { MenuBar } from './components/MenuBar/MenuBar';
+import { ShutdownLoading, ShutdownScreen } from './components/Boot/ShutdownModal';
 import { Desktop } from './components/Desktop/Desktop';
+import { WaveWallpaper } from './components/Desktop/WaveWallpaper';
 import { Taskbar } from './components/Taskbar/Taskbar';
 import { CRTOverlay } from './components/CRTOverlay/CRTOverlay';
 
-function DesktopShell({ onShutdown }) {
-  const { openApp } = useWindows();
-  const [showShutdownConfirm, setShowShutdownConfirm] = useState(false);
-  const [isBusy, setIsBusy] = useState(false);
-  const initializedRef = useRef(false);
-  const busyTimerRef = useRef(null);
-
-  useEffect(() => {
-    if (initializedRef.current) return;
-    initializedRef.current = true;
-
-    openApp('placeholder', {
-      title: 'Welcome',
-      icon: 'placeholder',
-      props: {
-        icon: 'placeholder',
-        message: 'Welcome to RetroOS v0.1. Drag, resize, minimize, or maximize this window.',
-      },
-    });
-  }, [openApp]);
-
-  useEffect(() => {
-    return () => {
-      if (busyTimerRef.current) {
-        clearTimeout(busyTimerRef.current);
-      }
-    };
-  }, []);
-
-  const handleRefreshDesktop = useCallback(() => {
-    setIsBusy(true);
-    if (busyTimerRef.current) {
-      clearTimeout(busyTimerRef.current);
-    }
-    busyTimerRef.current = setTimeout(() => {
-      setIsBusy(false);
-    }, 550);
-  }, []);
-
+function DesktopShell({ onShutdown, onRestart }) {
   return (
     <>
-      <MenuBar
-        onRequestShutdown={() => setShowShutdownConfirm(true)}
-        onRefreshDesktop={handleRefreshDesktop}
-      />
-      <Desktop isBusy={isBusy} />
-      <Taskbar />
-      {showShutdownConfirm ? (
-        <ShutdownDialog
-          onCancel={() => setShowShutdownConfirm(false)}
-          onConfirm={() => {
-            setShowShutdownConfirm(false);
-            onShutdown();
-          }}
-        />
-      ) : null}
+      <Desktop isBusy={false} />
+      <Taskbar onRequestShutdown={onShutdown} onRestart={onRestart} />
     </>
   );
 }
@@ -77,7 +26,11 @@ export default function App() {
     setPhase('desktop');
   }, []);
 
-  const handleShutdown = useCallback(() => {
+  const handleShutdownStart = useCallback(() => {
+    setPhase('shutting-down');
+  }, []);
+
+  const handleShutdownComplete = useCallback(() => {
     setPhase('shutdown');
   }, []);
 
@@ -87,13 +40,17 @@ export default function App() {
 
   return (
     <>
+      <WaveWallpaper paused={phase === 'shutdown' || phase === 'shutting-down'} />
       {phase === 'boot' ? <BootScreen onComplete={handleBootComplete} /> : null}
       {phase === 'desktop' ? (
         <WindowProvider>
-          <DesktopShell onShutdown={handleShutdown} />
+          <DesktopShell onShutdown={handleShutdownStart} onRestart={handleRestart} />
         </WindowProvider>
       ) : null}
-      {phase === 'shutdown' ? <ShutdownScreen onRestart={handleRestart} /> : null}
+      {phase === 'shutting-down' ? (
+        <ShutdownLoading onComplete={handleShutdownComplete} />
+      ) : null}
+      {phase === 'shutdown' ? <ShutdownScreen /> : null}
       <CRTOverlay />
     </>
   );
