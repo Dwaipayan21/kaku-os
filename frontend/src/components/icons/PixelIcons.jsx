@@ -292,6 +292,22 @@ export function PixelIcon({ name = 'placeholder', size = 44 }) {
         </SvgIcon>
       );
 
+    case 'notepad': {
+      const base = import.meta.env.BASE_URL || '/';
+      const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+      return (
+        <img
+          src={`${normalizedBase}icons/notepad.png`}
+          width={size}
+          height={size}
+          alt=""
+          draggable="false"
+          style={{ display: 'block', imageRendering: 'pixelated', objectFit: 'contain' }}
+          aria-hidden="true"
+        />
+      );
+    }
+
     case 'placeholder':
     default:
       return (

@@ -11,6 +11,7 @@ const LEFT_ICONS = [
 const RIGHT_ICONS = [
   { id: 'printer', label: 'Printer', icon: 'printer' },
   { id: 'clock', label: 'Clock', icon: 'clock', appId: 'angry-clock' },
+  { id: 'notepad', label: 'Notepad', icon: 'notepad', appId: 'notepad' },
   { id: 'colors', label: 'Colors', icon: 'colors' },
 ];
 

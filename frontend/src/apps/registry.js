@@ -3,6 +3,7 @@ import { PlaceholderApp } from './PlaceholderApp';
 import { AboutApp } from './AboutApp';
 import { SadCalculatorApp } from './SadCalculatorApp';
 import { AngryClockApp } from './AngryClockApp';
+import { NotepadApp } from './NotepadApp';
 
 const PlaceholderWindow = withWindow(PlaceholderApp, {
   resizable: true,
@@ -21,6 +22,10 @@ const SadCalculatorWindow = withWindow(SadCalculatorApp, {
 const AngryClockWindow = withWindow(AngryClockApp, {
   resizable: true,
   statusBar: 'Time waits for nobody',
+});
+
+const NotepadWindow = withWindow(NotepadApp, {
+  resizable: true,
 });
 
 /**
@@ -59,5 +64,13 @@ export const appRegistry = {
     allowMultiple: false,
     defaultSize: { width: 370, height: 500 },
     minSize: { width: 300, height: 400 },
+  },
+  notepad: {
+    component: NotepadWindow,
+    title: 'untitled.txt - Notepad',
+    icon: 'notepad',
+    allowMultiple: false,
+    defaultSize: { width: 460, height: 380 },
+    minSize: { width: 300, height: 240 },
   },
 };
