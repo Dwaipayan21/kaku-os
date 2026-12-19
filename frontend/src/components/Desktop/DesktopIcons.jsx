@@ -12,6 +12,7 @@ const LEFT_ICONS = [
     label: 'Internet Explorer',
     icon: 'internet-explorer',
   },
+  { id: 'bin', label: 'Bin', icon: 'bin', appId: 'sentient-recycle-bin' },
 ];
 
 const RIGHT_ICONS = [
