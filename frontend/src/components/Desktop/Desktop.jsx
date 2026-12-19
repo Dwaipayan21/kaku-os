@@ -10,7 +10,7 @@ export function Desktop({ isBusy }) {
 
   const handleOpenIcon = useCallback(
     (item) => {
-      openApp('placeholder', {
+      openApp(item.appId || 'placeholder', {
         title: item.label,
         icon: item.icon,
         props: {

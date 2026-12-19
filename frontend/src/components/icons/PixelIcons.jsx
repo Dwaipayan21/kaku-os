@@ -90,6 +90,26 @@ export function PixelIcon({ name = 'placeholder', size = 44 }) {
         </SvgIcon>
       );
 
+    case 'internet-explorer':
+      return (
+        <SvgIcon size={size}>
+          <circle cx="8" cy="8" r="6" fill={PALETTE.teal} stroke={PALETTE.black} strokeWidth="1" />
+          <path
+            d="M3 7h10M4 10h8M8 2c-2 2-2 10 0 12M8 2c2 2 2 10 0 12"
+            fill="none"
+            stroke={PALETTE.cream}
+            strokeWidth="1"
+          />
+          <path d="M2 9h12" fill="none" stroke={PALETTE.yellow} strokeWidth="1" />
+          <rect x="6" y="5" width="4" height="1" fill={PALETTE.white} />
+          <rect x="5" y="6" width="1" height="1" fill={PALETTE.white} />
+          <rect x="10" y="6" width="1" height="1" fill={PALETTE.white} />
+          <rect x="5" y="7" width="6" height="1" fill={PALETTE.white} />
+          <rect x="5" y="8" width="1" height="1" fill={PALETTE.white} />
+          <rect x="6" y="9" width="4" height="1" fill={PALETTE.white} />
+        </SvgIcon>
+      );
+
     case 'bin':
       return (
         <SvgIcon size={size}>

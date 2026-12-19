@@ -6,6 +6,12 @@ const LEFT_ICONS = [
   { id: 'docs', label: 'Docs', icon: 'docs' },
   { id: 'calculator', label: 'Calculator', icon: 'calculator' },
   { id: 'bin', label: 'Bin', icon: 'bin' },
+  {
+    id: 'internet-explorer',
+    appId: 'internet-explorer',
+    label: 'Internet Explorer',
+    icon: 'internet-explorer',
+  },
 ];
 
 const RIGHT_ICONS = [
