@@ -1,4 +1,6 @@
+import { useMemo, useRef } from 'react';
 import { DesktopIcon } from './DesktopIcon';
+import { useIconDrag } from './useIconDrag';
 import './Desktop.css';
 
 const LEFT_ICONS = [
@@ -22,31 +24,72 @@ const RIGHT_ICONS = [
 ];
 
 export function DesktopIcons({ selectedId, onSelect, onOpen }) {
-  return (
-    <div className="desktop-icons-layer">
-      <div className="desktop-icons-column">
-        {LEFT_ICONS.map((item) => (
-          <DesktopIcon
-            key={item.id}
-            item={item}
-            isSelected={selectedId === item.id}
-            onSelect={onSelect}
-            onOpen={onOpen}
-          />
-        ))}
-      </div>
+  const layerRef = useRef(null);
+  const allIcons = useMemo(() => [...LEFT_ICONS, ...RIGHT_ICONS], []);
+  const knownIds = useMemo(() => new Set(allIcons.map((i) => i.id)), [allIcons]);
 
-      <div className="desktop-icons-column">
-        {RIGHT_ICONS.map((item) => (
+  const {
+    draggingId,
+    registerIconRef,
+    getRenderedPosition,
+    getIconSize,
+    getIconHandlers,
+  } = useIconDrag({
+    layerRef,
+    knownIds,
+    onSelect,
+    onOpen,
+  });
+
+  const renderColumn = (items) =>
+    items.map((item) => {
+      const movedPos = getRenderedPosition(item.id);
+      if (movedPos) {
+        const size = getIconSize(item.id);
+        return (
+          <div
+            key={`slot-${item.id}`}
+            className="desktop-icon-slot"
+            style={{ width: `${size.width}px`, height: `${size.height}px` }}
+            aria-hidden="true"
+          />
+        );
+      }
+
+      return (
+        <DesktopIcon
+          key={item.id}
+          item={item}
+          isSelected={selectedId === item.id}
+          isDragging={draggingId === item.id}
+          positionedStyle={null}
+          iconRef={(el) => registerIconRef(item.id, el)}
+          handlers={getIconHandlers(item)}
+        />
+      );
+    });
+
+  return (
+    <div ref={layerRef} className="desktop-icons-layer">
+      <div className="desktop-icons-column">{renderColumn(LEFT_ICONS)}</div>
+      <div className="desktop-icons-column">{renderColumn(RIGHT_ICONS)}</div>
+
+      {allIcons.map((item) => {
+        const movedPos = getRenderedPosition(item.id);
+        if (!movedPos) return null;
+
+        return (
           <DesktopIcon
             key={item.id}
             item={item}
             isSelected={selectedId === item.id}
-            onSelect={onSelect}
-            onOpen={onOpen}
+            isDragging={draggingId === item.id}
+            positionedStyle={{ left: `${movedPos.x}px`, top: `${movedPos.y}px` }}
+            iconRef={(el) => registerIconRef(item.id, el)}
+            handlers={getIconHandlers(item)}
           />
-        ))}
-      </div>
+        );
+      })}
     </div>
   );
 }

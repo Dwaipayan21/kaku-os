@@ -30,6 +30,12 @@
   align-items: center;
 }
 
+.desktop-icon-slot {
+  pointer-events: none;
+  visibility: hidden;
+  flex-shrink: 0;
+}
+
 .desktop-icon-btn {
   pointer-events: auto;
   width: 78px;
@@ -42,6 +48,17 @@
   gap: 4px;
   color: var(--highlight);
   user-select: none;
+  touch-action: none;
+}
+
+.desktop-icon-btn.is-positioned {
+  position: absolute;
+}
+
+.desktop-icon-btn.is-dragging {
+  z-index: 15;
+  will-change: transform;
+  opacity: 0.78;
 }
 
 .desktop-icon-btn:focus-visible {

@@ -1,3 +1,5 @@
-export function NewsTab() {
-  return <div>News tab (teammate will build this)</div>;
+import { KakuMart } from '../pages/KakuMart/KakuMart';
+
+export function NewsTab(props) {
+  return <KakuMart {...props} />;
 }

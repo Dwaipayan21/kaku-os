@@ -1,0 +1,145 @@
+.kaku-snake {
+  --snake-board-bg: #a9c29b;
+  --snake-grid: rgba(15, 42, 27, 0.08);
+  --snake-body: #1e3d2b;
+  --snake-head: #0f2a1b;
+  --snake-food: #b5453a;
+
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 8px;
+  background-color: var(--window-cream);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  outline: none;
+}
+
+.kaku-snake:focus-visible .kaku-snake-board-wrap {
+  outline: 1px dotted var(--border-black);
+  outline-offset: 2px;
+}
+
+.kaku-snake-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kaku-snake-scores {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 10px;
+  background-color: var(--menubar-grey);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.kaku-snake-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kaku-snake-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.kaku-snake-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kaku-snake-board-wrap {
+  position: relative;
+  display: inline-flex;
+  background-color: var(--snake-board-bg);
+  border-top: 3px solid var(--border-dark);
+  border-left: 3px solid var(--border-dark);
+  border-right: 3px solid var(--highlight);
+  border-bottom: 3px solid var(--highlight);
+}
+
+.kaku-snake-canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.kaku-snake-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(234, 234, 221, 0.86);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.kaku-snake-overlay-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.kaku-snake-overlay-sub {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--border-dark);
+}
+
+.kaku-snake-dpad {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.kaku-snake-dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  grid-template-rows: repeat(2, 30px);
+  gap: 3px;
+}
+
+.kaku-snake-dpad-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.kaku-snake-dpad-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.kaku-snake-dpad-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.kaku-snake-dpad-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+@media (pointer: coarse) {
+  .kaku-snake-dpad {
+    display: flex;
+  }
+}

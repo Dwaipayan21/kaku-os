@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { useRoastAnnotations } from './useRoastAnnotations';
+import { RoastLayer } from './RoastLayer';
 import './NotepadApp.css';
 
 const STORAGE_TEXT_KEY = 'kaku_notepad_content';
@@ -199,6 +201,7 @@ export function NotepadApp({ setTitle }) {
   const [msgKey, setMsgKey] = useState(0);
 
   const fileInputRef = useRef(null);
+  const textareaRef = useRef(null);
   const recentRef = useRef([
     loadInitialText().length > 0
       ? MESSAGES.openingRestored[0]
@@ -215,6 +218,12 @@ export function NotepadApp({ setTitle }) {
     setMood(nextMood);
     setMsgKey((k) => k + 1);
   }, []);
+
+  const {
+    annotations,
+    handleKeyDown: handleRoastKeyDown,
+    clearAnnotations,
+  } = useRoastAnnotations({ textareaRef, value: text });
 
   const stats = useMemo(() => {
     const chars = text.length;
@@ -311,6 +320,7 @@ export function NotepadApp({ setTitle }) {
   };
 
   const performNew = () => {
+    clearAnnotations();
     setText('');
     setFilename('untitled.txt');
     setIsDirty(false);
@@ -341,6 +351,7 @@ export function NotepadApp({ setTitle }) {
     const reader = new FileReader();
     reader.onload = () => {
       const content = typeof reader.result === 'string' ? reader.result : '';
+      clearAnnotations();
       setText(content);
       setFilename(ensureTxtExtension(file.name));
       setIsDirty(false);
@@ -377,6 +388,7 @@ export function NotepadApp({ setTitle }) {
   };
 
   const confirmClear = () => {
+    clearAnnotations();
     setText('');
     setIsDirty(true);
     setConfirmAction(null);
@@ -468,14 +480,19 @@ export function NotepadApp({ setTitle }) {
       ) : null}
 
       {/* Paper editing area */}
-      <textarea
-        className="notepad-editor bevel-sunken"
-        value={text}
-        onChange={handleChange}
-        placeholder="Start typing... I guess."
-        spellCheck="false"
-        aria-label="Notepad text editor"
-      />
+      <div className="notepad-editor-wrap">
+        <textarea
+          ref={textareaRef}
+          className="notepad-editor bevel-sunken"
+          value={text}
+          onChange={handleChange}
+          onKeyDown={handleRoastKeyDown}
+          placeholder="Start typing... I guess."
+          spellCheck="false"
+          aria-label="Notepad text editor"
+        />
+        <RoastLayer annotations={annotations} />
+      </div>
 
       {/* Status bar */}
       <div className="notepad-statusbar bevel-sunken">
