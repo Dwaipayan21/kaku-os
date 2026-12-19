@@ -67,6 +67,7 @@
 
 /* page area */
 .ie-page { flex: 1; background: #f4f1e4; margin: 0 4px 4px; border: 2px inset #fff; overflow: auto; }
+.ie-tab-page { height: 100%; }
 
 /* home / new tab page */
 .ie-home { display: flex; flex-direction: column; align-items: center; padding: 28px 16px 16px; }
