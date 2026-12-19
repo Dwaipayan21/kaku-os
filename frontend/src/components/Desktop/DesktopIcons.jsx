@@ -5,7 +5,7 @@ const LEFT_ICONS = [
   { id: 'disk-a', label: 'Disk A', icon: 'disk' },
   { id: 'docs', label: 'Docs', icon: 'docs' },
   { id: 'calculator', label: 'Calculator', icon: 'calculator', appId: 'sad-calculator' },
-  { id: 'bin', label: 'Bin', icon: 'bin' },
+  { id: 'bin', label: 'Bin', icon: 'bin', appId: 'sentient-recycle-bin' },
 ];
 
 const RIGHT_ICONS = [

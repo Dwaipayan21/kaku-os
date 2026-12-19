@@ -4,6 +4,7 @@ import { AboutApp } from './AboutApp';
 import { SadCalculatorApp } from './SadCalculatorApp';
 import { AngryClockApp } from './AngryClockApp';
 import { NotepadApp } from './NotepadApp';
+import { SentientRecycleBinApp } from './SentientRecycleBinApp';
 
 const PlaceholderWindow = withWindow(PlaceholderApp, {
   resizable: true,
@@ -26,6 +27,11 @@ const AngryClockWindow = withWindow(AngryClockApp, {
 
 const NotepadWindow = withWindow(NotepadApp, {
   resizable: true,
+});
+
+const SentientRecycleBinWindow = withWindow(SentientRecycleBinApp, {
+  resizable: true,
+  statusBar: 'I have rights too, you know.',
 });
 
 /**
@@ -72,5 +78,13 @@ export const appRegistry = {
     allowMultiple: false,
     defaultSize: { width: 460, height: 380 },
     minSize: { width: 300, height: 240 },
+  },
+  'sentient-recycle-bin': {
+    component: SentientRecycleBinWindow,
+    title: 'Sentient Recycle Bin',
+    icon: 'bin',
+    allowMultiple: false,
+    defaultSize: { width: 520, height: 390 },
+    minSize: { width: 340, height: 280 },
   },
 };
