@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "wallpaper:render": "python ../tools/wallpaper/build_wallpaper.py --preset all"
   },
   "dependencies": {
     "react": "^19.3.1",

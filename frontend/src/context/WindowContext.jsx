@@ -1,7 +1,7 @@
 import { createContext, useContext, useReducer, useCallback, useEffect } from 'react';
 import { appRegistry } from '../apps/registry';
 
-const MENUBAR_HEIGHT = 30;
+const TOP_OFFSET = 0;
 const TASKBAR_HEIGHT = 48;
 const TITLEBAR_HEIGHT = 26;
 const CASCADE_STEP = 28;
@@ -9,7 +9,7 @@ const CASCADE_STEP = 28;
 function getWorkspaceSize() {
   return {
     width: Math.max(320, window.innerWidth),
-    height: Math.max(200, window.innerHeight - MENUBAR_HEIGHT - TASKBAR_HEIGHT),
+    height: Math.max(200, window.innerHeight - TOP_OFFSET - TASKBAR_HEIGHT),
   };
 }
 
