@@ -7,12 +7,16 @@ import { WaveWallpaper } from './components/Desktop/WaveWallpaper';
 import { Taskbar } from './components/Taskbar/Taskbar';
 import { CRTOverlay } from './components/CRTOverlay/CRTOverlay';
 import { DesktopPet } from './components/DesktopPet/DesktopPet';
+import { VirusAlert } from './components/Virus/VirusAlert';
+import { VirusLayer } from './components/Virus/VirusLayer';
 
 function DesktopShell({ onShutdown, onRestart }) {
   return (
     <>
       <Desktop isBusy={false} />
       <DesktopPet />
+      <VirusLayer />
+      <VirusAlert />
       <Taskbar onRequestShutdown={onShutdown} onRestart={onRestart} />
     </>
   );
