@@ -1,0 +1,96 @@
+.desktop-pet-layer {
+  position: fixed;
+  z-index: 1001;
+  top: 0;
+  right: 0;
+  bottom: var(--taskbar-height);
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.desktop-pet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 96px;
+  height: 80px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  transform: translate3d(0, 0, 0);
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.desktop-pet:active {
+  cursor: grabbing;
+}
+
+.desktop-pet:focus-visible {
+  outline: 1px dotted rgba(255, 255, 255, 0.9);
+  outline-offset: -5px;
+}
+
+.desktop-pet-sprite {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: 96px;
+  height: 80px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.desktop-pet-heart,
+.desktop-pet-sleep-z {
+  position: absolute;
+  z-index: 1;
+  bottom: 68px;
+  left: 50%;
+  color: #ff9aaf;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-shadow: 1px 1px 0 #202020, -1px -1px 0 #202020;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.desktop-pet-heart {
+  animation: desktop-pet-heart-float 0.9s ease-out both;
+}
+
+.desktop-pet-sleep-z {
+  color: #e6ecff;
+  font-size: 11px;
+  animation: desktop-pet-sleep-z 1.8s ease-in-out infinite;
+}
+
+@keyframes desktop-pet-heart-float {
+  from { opacity: 0; translate: 0 4px; }
+  25%, 75% { opacity: 1; }
+  to { opacity: 0; translate: 0 -8px; }
+}
+
+@keyframes desktop-pet-sleep-z {
+  0%, 100% { opacity: 0.35; translate: 0 4px; }
+  50% { opacity: 1; translate: 5px -5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-pet-heart,
+  .desktop-pet-sleep-z {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

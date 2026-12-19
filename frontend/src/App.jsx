@@ -6,10 +6,27 @@ import { Desktop } from './components/Desktop/Desktop';
 import { WaveWallpaper } from './components/Desktop/WaveWallpaper';
 import { Taskbar } from './components/Taskbar/Taskbar';
 import { CRTOverlay } from './components/CRTOverlay/CRTOverlay';
+import { DesktopPet } from './components/DesktopPet/DesktopPet';
 
 function DesktopShell({ onShutdown, onRestart }) {
   return (
     <>
+      <MenuBar
+        onRequestShutdown={() => setShowShutdownConfirm(true)}
+        onRefreshDesktop={handleRefreshDesktop}
+      />
+      <Desktop isBusy={isBusy} />
+      <DesktopPet />
+      <Taskbar />
+      {showShutdownConfirm ? (
+        <ShutdownDialog
+          onCancel={() => setShowShutdownConfirm(false)}
+          onConfirm={() => {
+            setShowShutdownConfirm(false);
+            onShutdown();
+          }}
+        />
+      ) : null}
       <Desktop isBusy={false} />
       <Taskbar onRequestShutdown={onShutdown} onRestart={onRestart} />
     </>
